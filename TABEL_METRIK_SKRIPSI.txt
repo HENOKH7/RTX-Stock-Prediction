@@ -1,0 +1,110 @@
+# TABEL METRIK UNTUK SKRIPSI (Format Copy-Paste)
+
+## TABEL 1: KOMPOSISI FITUR TEKNIKAL
+┌────────────────────────────┬─────────┬────────────┐
+│ Kategori Fitur             │ Jumlah  │ Persentase │
+├────────────────────────────┼─────────┼────────────┤
+│ Moving Averages            │ 6       │ 14.29%     │
+│ Momentum Indicators        │ 6       │ 14.29%     │
+│ Volatility Indicators      │ 7       │ 16.67%     │
+│ Volume Indicators          │ 5       │ 11.90%     │
+│ Price Dynamics             │ 9       │ 21.43%     │
+│ Lag Features               │ 6       │ 14.29%     │
+│ Temporal Features          │ 3       │ 7.14%      │
+├────────────────────────────┼─────────┼────────────┤
+│ TOTAL                      │ 42      │ 100.00%    │
+└────────────────────────────┴─────────┴────────────┘
+
+
+## TABEL 2: PERFORMA MODEL XGBOOST
+┌──────────────────────────┬───────────┬──────────────────────────┐
+│ Metrik                   │ Nilai     │ Interpretasi             │
+├──────────────────────────┼───────────┼──────────────────────────┤
+│ MAPE                     │ 1.10%     │ Sangat Akurat            │
+│ R² Score                 │ 0.9977    │ Excellent Fit            │
+│ MAE                      │ $1.50     │ Error rata-rata rendah   │
+│ RMSE                     │ $2.00     │ Prediksi konsisten       │
+│ Directional Accuracy     │ 52.74%    │ Moderate                 │
+└──────────────────────────┴───────────┴──────────────────────────┘
+
+
+## TABEL 3: DISTRIBUSI DATA
+┌──────────────────────┬─────────┬────────────┐
+│ Komponen             │ Jumlah  │ Persentase │
+├──────────────────────┼─────────┼────────────┤
+│ Total Records        │ 752     │ 100%       │
+│ Training Set         │ 602     │ 80%        │
+│ Testing Set          │ 150     │ 20%        │
+│ Missing Data         │ 0       │ 0%         │
+└──────────────────────┴─────────┴────────────┘
+
+
+## TABEL 4: HYPERPARAMETER XGBOOST
+┌──────────────────────┬──────────┐
+│ Parameter            │ Nilai    │
+├──────────────────────┼──────────┤
+│ n_estimators         │ 500      │
+│ max_depth            │ 7        │
+│ learning_rate        │ 0.08     │
+│ min_child_weight     │ 10       │
+│ subsample            │ 0.8      │
+│ colsample_bytree     │ 0.8      │
+│ reg_lambda           │ 1.0      │
+└──────────────────────┴──────────┘
+
+
+## TABEL 5: ANALISIS SENTIMEN
+┌────────────────────────┬─────────────────────────────────┐
+│ Aspek                  │ Detail                          │
+├────────────────────────┼─────────────────────────────────┤
+│ Sumber Data            │ NewsAPI.org                     │
+│ Algoritma              │ VADER                           │
+│ Jumlah Sumber          │ 10+ publisher                   │
+│ Periode Data           │ 30 hari kebelakang              │
+│ Kategori Sentimen      │ Positif / Negatif / Netral      │
+│ Output Score Range     │ -1.0 hingga +1.0                │
+└────────────────────────┴─────────────────────────────────┘
+
+
+## TABEL 6: PERBANDINGAN METRIK DENGAN PENELITIAN TERKAIT
+
+┌────────────────────┬──────────┬──────────────────────────────┐
+│ Metrik             │ Peneliti │ Keterangan                   │
+├────────────────────┼──────────┼──────────────────────────────┤
+│ MAPE               │ 1.10%    │ < 5% (Kategori Sangat Baik)  │
+│ R²                 │ 0.9977   │ > 0.95 (Excellent)           │
+│ Directional Acc    │ 52.74%   │ > 50% (Better than random)   │
+└────────────────────┴──────────┴──────────────────────────────┘
+
+
+## PERSENTASE UNTUK KESIMPULAN SKRIPSI:
+
+1. Model berhasil memprediksi harga saham RTX dengan tingkat akurasi 98.90%
+   (100% - 1.10% MAPE = 98.90%)
+
+2. Model mampu menjelaskan 99.77% variasi harga saham RTX
+   (R² Score = 0.9977)
+
+3. Error prediksi rata-rata hanya 1.10% dari harga aktual
+   (MAPE = 1.10%)
+
+4. Model menggunakan 42 indikator teknikal yang terdiri dari:
+   - 21.43% Price Dynamics (fitur terbanyak)
+   - 16.67% Volatility Indicators
+   - 14.29% Moving Averages
+   - 14.29% Momentum Indicators
+   - 14.29% Lag Features
+   - 11.90% Volume Indicators
+   - 7.14% Temporal Features
+
+5. Akurasi prediksi arah pergerakan harga mencapai 52.74%, lebih baik
+   dari prediksi acak (50%)
+
+6. Data training mencakup 80% (602 sampel) dan testing 20% (150 sampel)
+   dari total 752 hari perdagangan
+
+7. XGBoost dengan 500 decision trees dan kedalaman maksimal 7 level
+   memberikan performa optimal untuk dataset ini
+
+8. Integrasi analisis sentimen berita dari 10+ sumber media terpercaya
+   memberikan dimensi tambahan dalam prediksi

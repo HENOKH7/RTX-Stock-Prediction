@@ -1,0 +1,29 @@
+================================================================================
+PERIODE WAKTU TRAINING DAN TESTING (80:20)
+================================================================================
+
+TRAINING SET (12,676 samples - 80%):
+Periode: 17 January 1963 hingga 28 May 2013
+
+TESTING SET (3,170 samples - 20%):
+Periode: 29 May 2013 hingga 02 January 2026
+
+================================================================================
+UNTUK POIN 4.1.2 SKRIPSI:
+================================================================================
+
+Dataset dibagi menjadi dua subset menggunakan pendekatan time-series split 
+dengan rasio 80:20:
+
+• Training Set: 12,676 records (80%) 
+  Periode: 17 January 1963 hingga 28 May 2013
+  
+• Testing Set: 3,170 records (20%)
+  Periode: 29 May 2013 hingga 02 January 2026
+
+Pembagian 80:20 dipilih karena merupakan standar industri untuk machine learning
+dengan dataset berukuran sedang. Training set sebanyak 12,676 samples 
+memberikan data historis yang cukup untuk model mempelajari pola jangka panjang,
+sementara testing set sebanyak 3,170 samples (setara dengan sekitar 
+12.6 tahun data trading) cukup substansial 
+untuk validasi performa model pada berbagai kondisi pasar.

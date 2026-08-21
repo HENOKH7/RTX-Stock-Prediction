@@ -1,0 +1,20 @@
+================================================================================
+PEMBAGIAN DATA TRAIN-TEST (80:20)
+================================================================================
+
+Total data setelah preprocessing: 15,856 samples
+
+PEMBAGIAN:
+├─ Data Training (80%): 12,684 samples
+└─ Data Testing (20%): 3,172 samples
+
+================================================================================
+UNTUK POIN 4.1.2 SKRIPSI:
+================================================================================
+
+Data yang telah melalui tahap preprocessing kemudian dibagi
+menjadi dua subset: data training sebanyak 12,684 samples
+(80%) dan data testing sebanyak 3,172 samples (20%).
+Pembagian 80:20 dipilih karena merupakan standar industri untuk
+dataset berukuran sedang dan memberikan keseimbangan optimal antara
+pembelajaran model dan validasi yang robust.

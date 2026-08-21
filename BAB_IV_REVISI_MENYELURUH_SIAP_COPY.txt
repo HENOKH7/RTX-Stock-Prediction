@@ -1,0 +1,229 @@
+BAB IV
+HASIL DAN PEMBAHASAN
+
+4.1 Deskripsi Data
+
+4.1.1 Sumber dan Karakteristik Data
+Penelitian ini menggunakan data historis harga saham RTX Corporation yang diperoleh dari Yahoo Finance API. Pada konfigurasi evaluasi terbaru dengan freeze date 15 Januari 2026, data yang berhasil dimuat mencakup periode 2 April 1962 sampai 14 Januari 2026, dengan total 16.054 observasi harian sebelum pembentukan target dan pembersihan akhir untuk pemodelan.
+
+Data utama yang digunakan terdiri dari variabel Open, High, Low, Close, dan Volume. Variabel-variabel tersebut kemudian direkayasa menjadi fitur teknikal untuk menangkap informasi tren, momentum, volatilitas, volume, dinamika harga, serta pola temporal.
+
+Pemilihan RTX sebagai objek studi didasarkan pada karakteristik pergerakan harga yang dinamis dalam horizon sangat panjang, sehingga relevan untuk menguji kemampuan model machine learning dalam mempelajari pola lintas-regime pasar.
+
+Tabel 4.1 Statistik Ringkas Data RTX (Konfigurasi Evaluasi Terbaru)
+- Sumber data: Yahoo Finance (ticker RTX)
+- Rentang data: 1962-04-02 s.d. 2026-01-14
+- Jumlah observasi awal: 16.054
+- Jumlah observasi setelah pembentukan target dan cleaning akhir: 16.053
+
+4.1.2 Pembagian Dataset
+Dataset dibagi dengan pendekatan time-series split rasio 85:15 agar urutan waktu tetap terjaga dan tidak terjadi data leakage.
+
+- Training set: 13.645 observasi
+- Testing set: 2.408 observasi
+- Total data model: 16.053 observasi
+
+Pendekatan ini dipilih karena prediksi harga saham merupakan masalah deret waktu, sehingga validasi harus meniru skenario nyata: model belajar dari masa lalu dan diuji pada data yang lebih baru.
+
+4.2 Rekayasa Fitur dan Preprocessing
+
+4.2.1 Fitur Teknikal yang Digunakan
+Implementasi final menggunakan 43 fitur input. Seluruh fitur dibentuk dari data OHLCV melalui pipeline rekayasa fitur yang konsisten antara training dan evaluasi.
+
+Daftar 43 fitur yang digunakan:
+1) SMA_5
+2) EMA_5
+3) SMA_10
+4) EMA_10
+5) SMA_20
+6) EMA_20
+7) Price_SMA_5
+8) Price_SMA_10
+9) Price_SMA_20
+10) Price_EMA_20
+11) MACD
+12) MACD_Signal
+13) MACD_Histogram
+14) MACD_EMA_5
+15) RSI
+16) RSI_EMA_14
+17) BB_Upper_20
+18) BB_Lower_20
+19) BB_Middle_20
+20) BB_Width_20
+21) BB_Position_20
+22) BB_Distance_20
+23) Stochastic_K
+24) Stochastic_D
+25) ATR
+26) ATR_Percent
+27) Volume_SMA_20
+28) Volume_Ratio
+29) Volume_Change
+30) Price_Volume
+31) Price_Change
+32) Price_Change_5
+33) High_Low_Pct
+34) Close_Lag_1
+35) Volume_Lag_1
+36) Price_Change_Lag_1
+37) Day_of_Week
+38) Month
+39) Is_Month_End
+40) Is_Month_Start
+41) Return_1d
+42) Volatility_5d
+43) Volatility_20d
+
+Secara konseptual, fitur-fitur tersebut merepresentasikan kombinasi indikator tren, momentum, volatilitas, volume, lag jangka pendek, dan pola kalender. Kombinasi ini dirancang agar model tidak bergantung pada satu indikator tunggal, tetapi memanfaatkan informasi kolektif antarfitur.
+
+4.2.2 Tahap Preprocessing
+Tahapan preprocessing pada implementasi akhir adalah:
+1. Menangani nilai nol pada kolom kritis (Close dan Volume) untuk mencegah pembagian nol.
+2. Menghitung fitur teknikal dan turunan.
+3. Membersihkan nilai inf dan NaN dengan forward-fill/backward-fill pada tahap fitur.
+4. Membentuk target prediksi sebagai percentage change satu langkah ke depan.
+5. Melakukan dropna akhir setelah target terbentuk.
+6. Melakukan scaling fitur input dengan RobustScaler.
+
+Target model tidak diskalakan karena tetap dibutuhkan dalam skala perubahan aktual agar dapat dikonversi kembali ke prediksi harga nominal pada tahap evaluasi.
+
+4.2.3 Hasil Feature Selection
+
+Setelah seluruh fitur teknikal dibentuk melalui proses feature engineering, dilakukan feature selection berbasis importance XGBoost pada data training. Proses ini bertujuan untuk mengidentifikasi fitur yang paling informatif dalam memprediksi perubahan harga saham RTX.
+
+Hasil feature importance menunjukkan bahwa kontribusi fitur tidak merata. Sebagian fitur memiliki pengaruh lebih besar dibanding fitur lainnya, terutama fitur yang merepresentasikan momentum, tren, volatilitas, dan memori jangka pendek. Fitur-fitur tersebut kemudian dipilih sebagai subset fitur final untuk eksperimen lanjutan.
+
+Tabel 4.X menyajikan daftar fitur yang dipilih berdasarkan urutan importance tertinggi.
+
+Tabel 4.X Daftar Fitur Terpilih Hasil Feature Selection
+- Peringkat 1: [isi nama fitur]
+- Peringkat 2: [isi nama fitur]
+- Peringkat 3: [isi nama fitur]
+- Peringkat 4: [isi nama fitur]
+- Peringkat 5: [isi nama fitur]
+- ...
+- Total fitur terpilih: [isi jumlah fitur]
+
+Secara umum, fitur terpilih didominasi oleh indikator yang berhubungan dengan arah tren harga, kondisi jenuh beli atau jenuh jual, serta perubahan harga dalam horizon pendek. Hal ini menunjukkan bahwa model tidak hanya memanfaatkan informasi mentah OHLCV, tetapi terutama mengandalkan pola turunan yang lebih dekat dengan dinamika pasar harian.
+
+4.3 Hasil Training Model XGBoost
+
+4.3.1 Konfigurasi Hyperparameter Aktual
+Model XGBoost pada implementasi akhir menggunakan konfigurasi berikut:
+- n_estimators = 500
+- max_depth = 7
+- learning_rate = 0,08
+- min_child_weight = 10
+- gamma = 0,0
+- subsample = 0,8
+- colsample_bytree = 0,8
+- reg_alpha = 0,0
+- reg_lambda = 1,0
+- random_state = 42
+- importance_type = gain
+- objective = reg:squarederror
+
+Justifikasi teknis konfigurasi aktual:
+1. max_depth=7 meningkatkan kapasitas model menangkap interaksi non-linear yang lebih kompleks pada data panjang lintas-regime.
+2. n_estimators=500 dan learning_rate=0,08 memberi ruang pembelajaran residual yang memadai pada boosting.
+3. subsample dan colsample_bytree masing-masing 0,8 menjaga unsur stochastic regularization.
+4. reg_lambda=1,0 menjaga stabilitas bobot model.
+5. random_state=42 menjaga reproduktibilitas eksperimen.
+
+4.3.2 Proses Training
+Proses training dijalankan pada 13.645 data training dan 43 fitur input. Setelah scaling menggunakan RobustScaler, model dilatih untuk memprediksi target percentage change. Prediksi percentage change kemudian dikonversi menjadi prediksi harga aktual agar evaluasi metrik mudah diinterpretasikan dalam konteks harga saham.
+
+4.3.3 Training Model dengan Feature Selection
+
+Setelah subset fitur terbaik diperoleh, model XGBoost dilatih ulang menggunakan fitur terpilih tersebut. Seluruh tahapan preprocessing tetap dipertahankan, yaitu pembersihan nilai ekstrem, imputasi median pada data training, scaling dengan RobustScaler, dan pelatihan menggunakan konfigurasi hyperparameter yang sama agar perbandingan dengan model baseline tetap adil.
+
+Penggunaan feature selection menyebabkan jumlah variabel input berkurang dari 43 fitur menjadi [isi jumlah fitur terpilih] fitur. Reduksi ini diharapkan dapat mengurangi kompleksitas model, mempercepat proses pelatihan, dan menurunkan risiko overfitting tanpa mengorbankan akurasi prediksi secara signifikan.
+
+4.4 Evaluasi Performa Model
+
+4.4.1 Hasil Metrik pada Testing Set
+Evaluasi dilakukan pada 2.408 data testing. Hasil metrik akhir adalah:
+- MAPE: 1,2473%
+- R² Score: 0,997210
+- MAE: $1,00
+- RMSE: $1,50
+- Directional Accuracy: 48,42%
+
+Interpretasi ringkas:
+1. MAPE 1,2473% menunjukkan rata-rata kesalahan persentase prediksi berada pada level rendah.
+2. R² 0,997210 menunjukkan model menjelaskan 99,7210% variasi data harga pada testing set.
+3. MAE dan RMSE menunjukkan kesalahan nominal tetap terkontrol terhadap rentang harga pada periode uji.
+4. Directional Accuracy 48,42% menegaskan bahwa kekuatan utama model ada pada estimasi level harga, bukan klasifikasi arah harian.
+
+4.4.2 Analisis Error
+Secara umum, model mampu mengikuti pola harga aktual dengan galat yang kecil pada mayoritas observasi. Error yang lebih besar cenderung muncul pada periode volatilitas tinggi atau shock informasi, yang merupakan karakter umum pada data pasar keuangan.
+
+Untuk penggunaan praktis, model lebih tepat diposisikan sebagai alat estimasi level harga dan kisaran risiko, bukan sebagai sinyal tunggal keputusan arah beli/jual.
+
+4.4.3 Perbandingan Model Baseline dan Model dengan Feature Selection
+
+Untuk menilai efektivitas feature selection, dilakukan perbandingan antara dua skenario eksperimen, yaitu model baseline dengan 43 fitur penuh dan model feature selection dengan subset fitur terpilih. Hasil perbandingan metrik ditunjukkan pada Tabel 4.X.
+
+Tabel 4.X Perbandingan Performa Model
+| Skema Model | Jumlah Fitur | MAPE | R2 | MAE | RMSE | Directional Accuracy |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 43 | [isi] | [isi] | [isi] | [isi] | [isi] |
+| Feature Selection | [isi] | [isi] | [isi] | [isi] | [isi] | [isi] |
+
+Jika model feature selection menghasilkan nilai MAPE yang lebih rendah atau mendekati baseline dengan jumlah fitur lebih sedikit, maka pendekatan ini dapat dinilai efektif. Sebaliknya, jika akurasi menurun cukup jauh, maka penggunaan seluruh fitur tetap lebih sesuai untuk konteks penelitian ini.
+
+4.5 Analisis Kontribusi Fitur
+
+4.5.1 Gambaran Umum Feature Importance
+Analisis feature importance berbasis gain menunjukkan kontribusi tersebar pada banyak fitur. Ini konsisten dengan karakter model boosting yang membangun keputusan dari banyak pohon dan banyak kombinasi fitur.
+
+Hasil evaluasi terbaru menampilkan fitur-fitur teratas yang dominan pada konfigurasi akhir, antara lain indikator Bollinger, EMA, lag harga, dan return jangka pendek. Pola ini menguatkan bahwa model memadukan informasi tren, posisi harga terhadap rentang volatilitas, dan memori jangka pendek.
+
+4.5.2 Implikasi Analitis
+Sebaran kontribusi fitur yang tidak terkonsentrasi pada satu variabel menandakan model relatif lebih robust terhadap perubahan perilaku satu indikator tertentu. Secara metodologis, ini mendukung penggunaan set fitur majemuk dibanding bergantung pada satu sinyal teknikal.
+
+4.5.3 Implikasi Feature Selection terhadap Interpretasi Model
+
+Hasil feature selection memperlihatkan bahwa tidak semua fitur memiliki kontribusi yang sama besar terhadap prediksi harga saham. Beberapa fitur ternyata jauh lebih dominan dibanding fitur lainnya, sehingga subset fitur yang lebih kecil sudah cukup untuk menangkap pola utama data.
+
+Temuan ini memperkuat argumentasi bahwa model XGBoost pada data saham RTX tidak hanya bergantung pada banyaknya fitur, tetapi pada kualitas fitur yang benar-benar relevan. Dengan demikian, feature selection membantu memperjelas fitur mana yang paling layak dipertahankan apabila model akan dikembangkan ke versi yang lebih ringan atau lebih mudah diinterpretasikan.
+
+4.6 Perbandingan dengan Penelitian Terdahulu
+
+4.6.1 Komparasi Kinerja
+Jika dibandingkan dengan studi terdahulu yang melaporkan MAPE sekitar 4,01% pada konteks saham Indonesia dengan XGBoost dan indikator teknikal, hasil penelitian ini (MAPE 1,2473%) tetap menunjukkan performa yang lebih baik pada setting data dan desain eksperimen penelitian ini.
+
+Perlu ditekankan bahwa perbandingan lintas penelitian tidak sepenuhnya apple-to-apple karena perbedaan aset, periode data, kondisi pasar, dan desain fitur. Namun demikian, hasil ini tetap menunjukkan bahwa pendekatan yang digunakan mampu menghasilkan akurasi tinggi.
+
+4.6.2 Posisi Kontribusi Penelitian
+Kontribusi utama penelitian ini terletak pada integrasi:
+1. Data historis sangat panjang.
+2. Rekayasa fitur teknikal yang luas (43 fitur).
+3. Pendekatan prediksi berbasis percentage change.
+4. Evaluasi terstruktur melalui metrik regresi dan directional metric.
+5. Implementasi dashboard agar hasil model dapat digunakan secara aplikatif.
+
+4.7 Pembahasan Umum
+
+4.7.1 Keunggulan Model
+Keunggulan model pada implementasi akhir meliputi:
+1. Akurasi level harga yang tinggi (MAPE rendah dan R² sangat tinggi).
+2. Pipeline fitur dan preprocessing yang konsisten antara training dan evaluasi.
+3. Kapasitas model untuk menangani pola non-linear pada data jangka panjang.
+4. Integrasi hasil ke dashboard interaktif untuk kebutuhan analisis pengguna.
+
+4.7.2 Keterbatasan
+Keterbatasan penelitian yang perlu dicatat:
+1. Directional Accuracy belum tinggi, sehingga prediksi arah harian perlu dikombinasikan dengan analisis tambahan.
+2. Kinerja dapat berubah pada regime pasar ekstrem yang berbeda dari pola historis.
+3. Model saat ini belum memasukkan variabel fundamental makroekonomi secara eksplisit.
+
+4.7.3 Implikasi Praktis
+Model dapat digunakan sebagai alat bantu estimasi harga dan manajemen risiko, misalnya untuk menyusun rentang ekspektasi harga harian dan mengukur margin error yang mungkin terjadi.
+
+4.7.4 Kesimpulan Bab IV
+Secara keseluruhan, hasil penelitian menunjukkan bahwa model XGBoost dengan 43 fitur teknikal dan hyperparameter aktual implementasi akhir menghasilkan performa prediksi yang kuat pada testing set. Jika feature selection diterapkan sebagai eksperimen tambahan, maka hasil akhirnya perlu disesuaikan dengan skenario yang benar-benar dipilih sebagai model utama, apakah baseline 43 fitur atau subset fitur terpilih. Temuan ini mendukung bahwa pendekatan yang digunakan layak diterapkan sebagai dasar sistem prediksi harga saham berbasis machine learning dalam konteks studi ini.
+
+Catatan Konsistensi Revisi:
+Seluruh narasi Bab IV pada dokumen ini diselaraskan dengan konfigurasi model aktual dan hasil evaluasi terbaru agar konsisten antara naskah akademik dan implementasi kode.

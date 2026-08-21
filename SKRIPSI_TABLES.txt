@@ -1,0 +1,122 @@
+=== TABLE 1 ===
+No. | Kegiatan |  |  |  |  |  |  |  |  |  |  |  |  | Tahun 2025 | Tahun 2025 | Tahun 2025 | Tahun 2025 |  |  |  |  |  |  |  |  |  |  |  | 
+No. | Kegiatan |  | Juni | Juni |  |  | Juli | Juli |  |  | Agustus | Agustus |  | September | September | September | September | Oktober | Oktober | Oktober | Oktober | November | November | November | November | Desember | Desember | Desember | Desember
+No. | Kegiatan | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4
+1. | Menyusun Draft
+Proposal |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+2. | Seminar Proposal |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+3. | Pengumpulan Data |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+4. | Pengerjaan
+Program |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+5. | Pembuatan Laporan
+Hasil |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+6. | Seminar Hasil |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+7. | Revisi Laporan
+Hasil |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+8. | Sidang Akhir |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+=== TABLE 2 ===
+Variabel | Minimum | Maksimum | Mean | Std Dev | Total Records
+Open | $0.07 | $200.09 | $20.74 | $31.42 | 16,056
+High | $0.08 | $202.17 | $20.93 | $31.70 | 16,056
+Low | $0.07 | $199.58 | $20.55 | $31.13 | 16,056
+Close | $0.07 | $201.92 | $20.74 | $31.42 | 16,056
+Volume | 0 | 63,223,770 | 4,470,847 | 3,707,186 | 16,056
+
+=== TABLE 3 ===
+No | Nama Fitur | Kategori | Deskripsi | Formula/Parameter
+1 | SMA_5 | Moving Average | Simple Moving Average 5-hari | Mean(Close, window=5)
+2 | SMA_10 | Moving Average | Simple Moving Average 10-hari | Mean(Close, window=10)
+3 | SMA_20 | Moving Average | Simple Moving Average 20-hari | Mean(Close, window=20)
+4 | EMA_5 | Moving Average | Exponential Moving Average 5-hari | EMA(Close, span=5)
+5 | EMA_10 | Moving Average | Exponential Moving Average 10-hari | EMA(Close, span=10)
+6 | EMA_20 | Moving Average | Exponential Moving Average 20-hari | EMA(Close, span=20)
+7 | Price_SMA_5 | Price Position | Rasio harga terhadap SMA 5 | Close / SMA_5
+8 | Price_SMA_10 | Price Position | Rasio harga terhadap SMA 10 | Close / SMA_10
+9 | Price_SMA_20 | Price Position | Rasio harga terhadap SMA 20 | Close / SMA_20
+10 | Price_EMA_20 | Price Position | Rasio harga terhadap EMA 20 | Close / EMA_20
+11 | MACD | Momentum | MACD Line | EMA(12) - EMA(26)
+12 | MACD_Signal | Momentum | Signal Line MACD | EMA(MACD, span=9)
+13 | MACD_Histogram | Momentum | MACD Histogram | MACD - MACD_Signal
+14 | MACD_EMA_5 | Momentum | EMA dari MACD (smoothing) | EMA(MACD, span=5)
+15 | RSI | Momentum | Relative Strength Index 14-hari | RSI(Close, period=14)
+16 | RSI_EMA_14 | Momentum | EMA dari RSI (smoothing) | EMA(RSI, span=14)
+17 | BB_Upper_20 | Volatilitas | Bollinger Band Atas | SMA(20) + 2*StdDev(20)
+18 | BB_Lower_20 | Volatilitas | Bollinger Band Bawah | SMA(20) - 2*StdDev(20)
+19 | BB_Middle_20 | Volatilitas | Bollinger Band Tengah | SMA(Close, window=20)
+20 | BB_Width_20 | Volatilitas | Lebar Bollinger Band | BB_Upper - BB_Lower
+21 | BB_Position_20 | Volatilitas | Posisi Harga dalam BB | (Close-BB_Lower)/(BB_Width)
+22 | BB_Distance_20 | Volatilitas | Jarak Harga ke BB Middle | (Close-BB_Middle)/SMA_20
+23 | Stochastic_K | Momentum | Stochastic %K | (Close-Low14)/(High14-Low14)*100
+24 | Stochastic_D | Momentum | Stochastic %D | SMA(Stoch_K, window=3)
+25 | ATR | Volatilitas | Average True Range 14-hari | ATR(High, Low, Close, period=14)
+26 | ATR_Percent | Volatilitas | ATR sebagai persentase harga | ATR / Close
+27 | Volume_SMA_20 | Volume | Volume Moving Average 20-hari | Mean(Volume, window=20)
+28 | Volume_Ratio | Volume | Rasio Volume vs MA | Volume / Volume_SMA_20
+29 | Volume_Change | Volume | Perubahan Volume harian | Volume.pct_change()
+30 | Price_Volume | Volume | Interaksi Harga x Volume | Close * Volume
+31 | Price_Change | Price Dynamics | Perubahan Harga 1-hari | Close.pct_change(1)
+32 | Price_Change_5 | Price Dynamics | Perubahan Harga 5-hari | Close.pct_change(5)
+33 | High_Low_Pct | Price Dynamics | Rentang High-Low relatif | (High - Low) / Close
+34 | Close_Lag_1 | Lag Features | Harga Penutupan 1-hari lalu | Close(t-1)
+35 | Volume_Lag_1 | Lag Features | Volume 1-hari lalu | Volume(t-1)
+36 | Price_Change_Lag_1 | Lag Features | Perubahan Harga 1-hari lalu | Price_Change(t-1)
+37 | Day_of_Week | Temporal | Hari dalam Seminggu | Range: 0-4 (0=Senin)
+38 | Month | Temporal | Bulan | Range: 1-12
+39 | Is_Month_End | Temporal | Indikator akhir bulan | 1 jika hari >= 25, 0 lainnya
+40 | Is_Month_Start | Temporal | Indikator awal bulan | 1 jika hari <= 5, 0 lainnya
+41 | Return_1d | Returns | Return harian | Close.pct_change()
+42 | Volatility_5d | Volatilitas | Volatilitas 5-hari | StdDev(Return_1d, window=5)
+43 | Volatility_20d | Volatilitas | Volatilitas 20-hari | StdDev(Return_1d, window=20)
+
+=== TABLE 4 ===
+Tahap | Jumlah Records | Jumlah Fitur | Missing Values | Catatan
+Data Mentah | 16,056 | 6 | 0 | Data dari Yahoo Finance
+Setelah Feature Engineering | 16,056 | 49 | 20 baris awal | Rolling calculations (6 original + 43 engineered)
+Setelah Cleaning | 15.846 | 49 | 0 | Ready for training
+Fitur yang Digunakan | 15.846 | 43 | 0 | Exclude target & variabel dasar
+
+=== TABLE 5 ===
+Parameter | Nilai | Fungsi
+n_estimators | 500 | Jumlah decision trees yang dibangun secara iteratif
+max_depth | 7 | Kedalaman maksimum setiap tree (menangkap pola kompleks)
+learning_rate | 0.08 | Tingkat pembelajaran (shrinkage factor)
+min_child_weight | 10 | Minimum sum of instance weight untuk membuat child node
+gamma | 0.0 | Minimum loss reduction untuk split (tanpa constraint)
+subsample | 0.8 | Proporsi sampel untuk training setiap tree (80%)
+colsample_bytree | 0.8 | Proporsi fitur yang dipilih untuk setiap tree (80%)
+reg_alpha | 0.0 | L1 regularization term (tidak diterapkan)
+reg_lambda | 1.0 | L2 regularization term (Ridge)
+importance_type | gain | Metode perhitungan feature importance (berbasis gain)
+random_state | 42 | Seed untuk reproducibility
+objective | reg:squarederror | Fungsi loss untuk regresi
+
+=== TABLE 6 ===
+Metrik | Formula | Nilai | Interpretasi
+MAPE |  | 1.10% | Error rata-rata 1.10%, akurasi 98.90%
+RMSE |  | $1.38 | Root Mean Square Error dalam dollar
+MAE |  | $0.88 | Mean Absolute Error kurang dari $1
+R² Score |  | 0.9977 | Model menjelaskan 99.77% variasi harga
+Directional Accuracy |  | 52.74% | Akurasi prediksi arah naik/turun
+
+=== TABLE 7 ===
+Tanggal | Actual Price | Predicted Price | Error | % Error
+09 Jan 2026 | $193.85 | $188.62 | -$5.23 | -2.70%
+12 Jan 2026 | $194.08 | $193.97 | -$0.11 | -0.06%
+13 Jan 2026 | $198.84 | $194.20 | -$4.64 | -2.33%
+14 Jan 2026 | $199.83 | $198.97 | -$0.86 | -0.43%
+15 Jan 2026 | $201.92 | $199.96 | -$1.96 | -0.97%
+Average | $197.70 | $195.14 | -$2.56 | -1.30%
+
+=== TABLE 8 ===
+No | Kategori Fitur | Jumlah | Persentase | Peran dalam Model
+1 | Moving Averages (SMA & EMA) | 6 | 13.95% | Menangkap tren jangka pendek hingga menengah
+2 | Price Position (Rasio Harga/MA) | 4 | 9.30% | Mengukur posisi relatif harga terhadap MA
+3 | Momentum Indicators | 8 | 18.60% | Mengukur kekuatan dan arah pergerakan harga
+4 | Volatility Indicators | 8 | 18.60% | Mengidentifikasi volatilitas dan kondisi pasar
+5 | Volume Indicators | 4 | 9.30% | Validasi pergerakan harga dengan aktivitas trading
+6 | Price Dynamics | 3 | 6.98% | Menangkap dinamika perubahan harga
+7 | Lag Features | 3 | 6.98% | Temporal dependency dan pola historis
+8 | Temporal Features | 4 | 9.30% | Efek musiman dan siklus waktu
+9 | Returns & Volatility | 3 | 6.98% | Volatilitas historis berbasis return
+ | TOTAL | 43 | 100.00% | Ensemble prediction dengan XGBoost

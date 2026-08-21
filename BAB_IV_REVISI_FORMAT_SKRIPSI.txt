@@ -1,0 +1,62 @@
+BAB IV	HASIL DAN PEMBAHASAN
+Bab ini menyajikan hasil penelitian dan pembahasan model prediksi harga saham RTX menggunakan XGBoost berdasarkan konfigurasi implementasi akhir yang digunakan pada aplikasi dashboard.
+4.1 Deskripsi Data
+4.1.1 Sumber dan Karakteristik Data
+Penelitian menggunakan data historis saham RTX dari Yahoo Finance. Pada evaluasi terbaru (freeze date 15 Januari 2026), data yang berhasil dimuat mencakup periode 2 April 1962 sampai 14 Januari 2026.
+Data mentah terdiri dari variabel Open, High, Low, Close, dan Volume. Data ini kemudian diproses melalui rekayasa fitur untuk membentuk indikator teknikal yang digunakan sebagai input model.
+Tabel 4.1 Statistik Ringkas Data RTX
+Sumber: Yahoo Finance API (RTX), periode 1962-04-02 s.d. 2026-01-14.
+4.1.2 Pembagian Dataset
+Dataset dibagi menggunakan time-series split rasio 85:15 untuk menjaga urutan waktu dan mencegah data leakage.
+- Training Set: 13,645 records (85%)
+- Testing Set: 2,408 records (15%)
+- Total data model: 16,053 records
+4.2 Rekayasa Fitur (Feature Engineering)
+4.2.1 Indikator Teknikal yang Digunakan
+Implementasi akhir menggunakan 43 fitur input yang mencakup moving average, momentum, volatilitas, volume, price dynamics, lag, dan fitur kalender.
+Tabel 4.2 Daftar 43 Fitur yang Digunakan dalam Model
+Total fitur input: 43 fitur.
+4.2.2 Preprocessing Data
+Tahap preprocessing meliputi pembersihan nilai nol pada kolom kritis, perhitungan indikator, penanganan inf/NaN, pembentukan target one-step-ahead, dropna akhir, dan scaling fitur menggunakan RobustScaler.
+Target diprediksi dalam bentuk percentage change, kemudian dikonversi kembali menjadi harga aktual pada tahap evaluasi.
+Tabel 4.3 Ringkasan Preprocessing Data
+4.3 Hasil Training Model XGBoost
+4.3.1 Konfigurasi Hyperparameter
+Model pada implementasi akhir menggunakan hyperparameter aktual berikut.
+Tabel 4.4 Konfigurasi Hyperparameter XGBoost (Aktual)
+Justifikasi teknis konfigurasi aktual:
+1. max_depth=7 digunakan untuk menangkap interaksi non-linear yang lebih kompleks pada data panjang lintas-regime pasar.
+2. n_estimators=500 dan learning_rate=0.08 memberi kapasitas boosting yang cukup untuk memperbaiki residual secara bertahap.
+3. subsample=0.8 dan colsample_bytree=0.8 mempertahankan unsur stochastic regularization.
+4. reg_lambda=1.0 menjaga stabilitas bobot model, sedangkan random_state=42 menjaga reproduksibilitas hasil.
+4.3.2 Proses Training
+Model dilatih pada 13,645 data training dan 43 fitur, kemudian dievaluasi pada 2,408 data testing. Seluruh fitur input diskalakan menggunakan RobustScaler sebelum training.
+4.4 Evaluasi Performa Model
+4.4.1 Metrik Evaluasi
+Model dievaluasi menggunakan lima metrik utama pada testing set.
+Tabel 4.5 Hasil Evaluasi Model pada Testing Set (Aktual)
+Interpretasi metrik menunjukkan kekuatan utama model berada pada estimasi level harga (MAPE rendah, R² sangat tinggi), sementara prediksi arah harian masih moderat.
+4.4.2 Analisis Error Distribution
+Secara umum error prediksi terpusat di sekitar nilai kecil dan meningkat pada periode dengan volatilitas tinggi atau shock informasi. Ini umum pada data pasar keuangan.
+4.4.3 Sample Prediksi
+Tabel 4.6 Sample Prediksi pada 5 Hari Akhir Periode Uji
+4.5 Analisis Feature Importance
+4.5.1 Kontribusi Fitur terhadap Prediksi
+Feature importance dihitung berbasis gain dari XGBoost. Distribusi kontribusi tersebar pada banyak fitur, menandakan model memanfaatkan kombinasi indikator, bukan satu indikator dominan.
+Tabel 4.7 Kategori Fitur dan Kontribusi Kolektif
+4.5.2 Interpretasi Penggunaan Fitur
+Model menunjukkan pola hierarchical split: fitur perubahan harga, RSI, dan rasio volume sering muncul pada split awal; fitur tren dan lag memperhalus keputusan; fitur volatilitas menyempurnakan prediksi akhir.
+4.6 Perbandingan dengan Penelitian Terdahulu
+4.6.1 Komparasi Performa Model
+Secara umum, hasil MAPE 1.2473% menunjukkan performa kompetitif dan lebih baik dibanding beberapa studi terdahulu yang berada di kisaran MAPE lebih tinggi pada konteks data berbeda.
+4.6.2 Analisis Perbedaan dengan Studi Acuan
+Perbedaan hasil dipengaruhi oleh variasi aset, horizon data, definisi target, teknik preprocessing, dan konfigurasi hyperparameter yang digunakan.
+4.7 Pembahasan
+4.7.1 Keunggulan Model
+Model memiliki akurasi level harga yang tinggi dan pipeline yang konsisten dari feature engineering hingga evaluasi.
+4.7.2 Keterbatasan
+Directional accuracy belum tinggi sehingga penggunaan untuk keputusan arah harian perlu dikombinasikan dengan analisis tambahan.
+4.7.3 Implikasi Praktis
+Model cocok sebagai alat bantu estimasi level harga dan manajemen risiko, bukan sebagai sinyal tunggal transaksi.
+4.7.4 Kesimpulan Bab IV
+Model XGBoost dengan 43 fitur pada konfigurasi aktual menghasilkan MAPE 1.2473% dan R² 0.997210 pada testing set. Hasil ini menunjukkan kinerja prediksi level harga yang kuat pada konteks penelitian ini.

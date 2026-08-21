@@ -1,0 +1,59 @@
+# DAFTAR 42 FITUR TEKNIKAL (Quick Reference)
+
+## KATEGORI 1: MOVING AVERAGES (6 fitur)
+1. SMA_10
+2. SMA_20
+3. SMA_50
+4. SMA_200
+5. EMA_12
+6. EMA_26
+
+## KATEGORI 2: MOMENTUM INDICATORS (6 fitur)
+7. RSI_14
+8. MACD
+9. MACD_Signal
+10. MACD_Histogram
+11. Stochastic_K
+12. Stochastic_D
+
+## KATEGORI 3: VOLATILITY INDICATORS (7 fitur)
+13. BB_Upper_20
+14. BB_Middle_20
+15. BB_Lower_20
+16. ATR_14
+17. BB_Width
+18. BB_Position
+19. Volatility_30
+
+## KATEGORI 4: VOLUME INDICATORS (5 fitur)
+20. Volume_SMA_20
+21. Volume_Ratio
+22. OBV
+23. Volume_Price_Trend
+24. MFI_14
+
+## KATEGORI 5: PRICE DYNAMICS (9 fitur)
+25. Price_ROC_10
+26. High_Low_Ratio
+27. Close_Open_Ratio
+28. Intraday_Range
+29. Distance_to_SMA50
+30. Price_Acceleration
+31. Upper_Shadow
+32. Lower_Shadow
+33. Body_Size
+
+## KATEGORI 6: LAG FEATURES (6 fitur)
+34. Lag_1
+35. Lag_2
+36. Lag_3
+37. Lag_5
+38. Lag_10
+39. Lag_20
+
+## KATEGORI 7: TEMPORAL FEATURES (3 fitur)
+40. Day_of_Week
+41. Month
+42. Quarter
+
+TOTAL: 42 FITUR TEKNIKAL

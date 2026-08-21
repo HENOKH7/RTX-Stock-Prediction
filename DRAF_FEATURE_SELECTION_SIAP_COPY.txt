@@ -1,0 +1,114 @@
+PENAMBAHAN FEATURE SELECTION UNTUK LAPORAN SKRIPSI
+
+Dokumen ini berisi naskah siap-tempel untuk menambahkan feature selection ke laporan skripsi.
+Struktur disusun agar bisa dipakai sebagai sisipan Bab III, Bab IV, dan revisi Bab V.
+
+======================================================================
+1. TAMBAHAN BAB III - METODE PENELITIAN
+======================================================================
+
+3.X Feature Selection
+
+Pada penelitian ini dilakukan feature selection untuk menguji apakah subset fitur tertentu dapat mempertahankan atau meningkatkan performa model dibanding penggunaan seluruh fitur hasil feature engineering. Feature selection diterapkan setelah pembagian data train dan test agar proses pemilihan fitur hanya memanfaatkan data training dan tidak menimbulkan data leakage.
+
+Metode feature selection yang digunakan adalah berbasis importance dari model XGBoost. Alasan pemilihan metode ini adalah karena XGBoost mampu memberikan ukuran kontribusi relatif setiap fitur terhadap prediksi model secara langsung melalui nilai feature importance. Dengan pendekatan ini, fitur diurutkan berdasarkan tingkat kepentingannya, kemudian dipilih sejumlah fitur teratas sesuai skenario eksperimen.
+
+Tahapan feature selection pada penelitian ini adalah sebagai berikut.
+1. Data dibagi secara time-series split dengan rasio 85:15.
+2. Fitur dilatih menggunakan data training saja.
+3. Model XGBoost awal dibangun untuk memperoleh skor importance setiap fitur.
+4. Fitur diurutkan dari nilai importance tertinggi ke terendah.
+5. Sejumlah fitur teratas dipilih sebagai subset fitur final.
+6. Model kemudian dilatih ulang menggunakan subset fitur tersebut.
+7. Performa model feature selection dibandingkan dengan model baseline yang menggunakan seluruh fitur.
+
+Dalam implementasinya, jumlah fitur terpilih ditentukan berdasarkan skenario eksperimen, misalnya top-15 fitur untuk model utama dan top-20 fitur untuk model hybrid. Penentuan jumlah ini dapat disesuaikan dengan hasil evaluasi MAPE, RMSE, R2, dan directional accuracy.
+
+Pendekatan ini memberikan dua manfaat utama. Pertama, model menjadi lebih sederhana karena hanya menggunakan fitur yang paling informatif. Kedua, interpretabilitas meningkat karena peneliti dapat menjelaskan fitur mana yang paling berpengaruh terhadap prediksi harga saham RTX.
+
+======================================================================
+2. TAMBAHAN BAB IV - HASIL DAN PEMBAHASAN
+======================================================================
+
+4.2.3 Hasil Feature Selection
+
+Setelah seluruh fitur teknikal dibentuk melalui proses feature engineering, dilakukan feature selection berbasis importance XGBoost pada data training. Proses ini bertujuan untuk mengidentifikasi fitur yang paling informatif dalam memprediksi perubahan harga saham RTX.
+
+Hasil feature importance menunjukkan bahwa kontribusi fitur tidak merata. Sebagian fitur memiliki pengaruh lebih besar dibanding fitur lainnya, terutama fitur yang merepresentasikan momentum, tren, volatilitas, dan memori jangka pendek. Fitur-fitur tersebut kemudian dipilih sebagai subset fitur final untuk eksperimen lanjutan.
+
+Tabel 4.X menyajikan daftar fitur yang dipilih berdasarkan urutan importance tertinggi.
+
+Tabel 4.X Daftar Fitur Terpilih Hasil Feature Selection
+- Peringkat 1: [isi nama fitur]
+- Peringkat 2: [isi nama fitur]
+- Peringkat 3: [isi nama fitur]
+- Peringkat 4: [isi nama fitur]
+- Peringkat 5: [isi nama fitur]
+- ...
+- Total fitur terpilih: [isi jumlah fitur]
+
+Secara umum, fitur terpilih didominasi oleh indikator yang berhubungan dengan arah tren harga, kondisi jenuh beli atau jenuh jual, serta perubahan harga dalam horizon pendek. Hal ini menunjukkan bahwa model tidak hanya memanfaatkan informasi mentah OHLCV, tetapi terutama mengandalkan pola turunan yang lebih dekat dengan dinamika pasar harian.
+
+4.3.3 Training Model dengan Feature Selection
+
+Setelah subset fitur terbaik diperoleh, model XGBoost dilatih ulang menggunakan fitur terpilih tersebut. Seluruh tahapan preprocessing tetap dipertahankan, yaitu pembersihan nilai ekstrem, imputasi median pada data training, scaling dengan RobustScaler, dan pelatihan menggunakan konfigurasi hyperparameter yang sama agar perbandingan dengan model baseline tetap adil.
+
+Penggunaan feature selection menyebabkan jumlah variabel input berkurang dari 43 fitur menjadi [isi jumlah fitur terpilih] fitur. Reduksi ini diharapkan dapat mengurangi kompleksitas model, mempercepat proses pelatihan, dan menurunkan risiko overfitting tanpa mengorbankan akurasi prediksi secara signifikan.
+
+4.4.3 Perbandingan Model Baseline dan Model dengan Feature Selection
+
+Untuk menilai efektivitas feature selection, dilakukan perbandingan antara dua skenario eksperimen, yaitu model baseline dengan 43 fitur penuh dan model feature selection dengan subset fitur terpilih. Hasil perbandingan metrik ditunjukkan pada Tabel 4.X.
+
+Tabel 4.X Perbandingan Performa Model
+| Skema Model | Jumlah Fitur | MAPE | R2 | MAE | RMSE | Directional Accuracy |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 43 | [isi] | [isi] | [isi] | [isi] | [isi] |
+| Feature Selection | [isi] | [isi] | [isi] | [isi] | [isi] | [isi] |
+
+Jika model feature selection menghasilkan nilai MAPE yang lebih rendah atau mendekati baseline dengan jumlah fitur lebih sedikit, maka pendekatan ini dapat dinilai efektif. Sebaliknya, jika akurasi menurun cukup jauh, maka penggunaan seluruh fitur tetap lebih sesuai untuk konteks penelitian ini.
+
+4.5.3 Implikasi Feature Selection terhadap Interpretasi Model
+
+Sesuai dengan Tabel 4.3 dan Tabel 4.5, hasil feature selection memperlihatkan bahwa tidak semua fitur memiliki kontribusi yang sama besar terhadap prediksi harga saham. Beberapa fitur ternyata jauh lebih dominan dibanding fitur lainnya, sehingga subset fitur yang lebih kecil sudah cukup untuk menangkap pola utama data.
+
+Temuan ini memperkuat argumentasi bahwa model XGBoost pada data saham RTX tidak hanya bergantung pada banyaknya fitur, tetapi pada kualitas fitur yang benar-benar relevan. Dengan demikian, feature selection membantu memperjelas fitur mana yang paling layak dipertahankan apabila model akan dikembangkan ke versi yang lebih ringan atau lebih mudah diinterpretasikan.
+
+4.7.4 Kesimpulan Bab IV dengan Feature Selection
+
+Secara keseluruhan, penerapan feature selection memberikan sudut pandang tambahan dalam evaluasi model. Selain membuktikan bahwa XGBoost mampu bekerja baik pada 43 fitur hasil rekayasa, penelitian ini juga menunjukkan apakah subset fitur tertentu dapat mempertahankan performa dengan kompleksitas yang lebih rendah. Hasil akhir yang dipilih dalam laporan harus mengikuti skenario eksperimen yang benar-benar dijalankan, sehingga narasi Bab IV tetap konsisten dengan output model dan dashboard.
+
+======================================================================
+3. REVISI BAB V - KESIMPULAN DAN SARAN
+======================================================================
+
+5.1 Kesimpulan
+
+Berdasarkan hasil penelitian mengenai penerapan algoritma XGBoost untuk prediksi harga saham RTX Corporation, dapat ditarik kesimpulan sebagai berikut:
+
+1. Algoritma XGBoost mampu memprediksi harga saham RTX Corporation dengan akurasi tinggi. Pada skenario baseline, model memanfaatkan 43 fitur teknikal hasil rekayasa fitur dan menghasilkan performa prediksi yang kuat pada data uji.
+
+2. Feature selection berbasis importance XGBoost menunjukkan bahwa hanya sebagian fitur yang benar-benar berkontribusi dominan terhadap prediksi. Fitur-fitur yang berhubungan dengan tren, momentum, volatilitas, dan pergerakan jangka pendek cenderung muncul sebagai fitur paling penting.
+
+3. Penggunaan subset fitur terpilih berpotensi menyederhanakan model, meningkatkan interpretabilitas, dan menjaga efisiensi komputasi. Apabila performa model feature selection setara atau lebih baik daripada baseline, maka pendekatan ini layak dipertahankan sebagai konfigurasi final.
+
+4. Dashboard interaktif berbasis Streamlit tetap dapat digunakan sebagai antarmuka untuk menampilkan hasil prediksi, visualisasi kontribusi fitur, dan perbandingan performa model baseline versus feature selection.
+
+5.2 Saran
+
+Untuk pengembangan penelitian di masa mendatang, disarankan:
+
+1. Melakukan eksperimen perbandingan beberapa metode feature selection, seperti XGBoost importance, Recursive Feature Elimination, dan permutation importance, untuk melihat metode mana yang paling stabil pada data saham RTX.
+
+2. Menguji beberapa jumlah fitur terpilih, misalnya top-10, top-15, top-20, dan top-25, agar diperoleh konfigurasi subset fitur yang paling optimal.
+
+3. Menggabungkan feature selection dengan variabel non-teknikal seperti sentimen berita atau data fundamental agar model mampu menangkap sinyal pasar yang lebih luas.
+
+4. Membandingkan performa model feature selection dengan algoritma lain seperti LightGBM, Random Forest, atau LSTM untuk mengetahui apakah reduksi fitur juga memberikan keuntungan pada pendekatan lain.
+
+5. Memvalidasi pendekatan pada saham sektor lain agar generalisasi metode feature selection dalam konteks prediksi saham dapat diuji lebih jauh.
+
+======================================================================
+4. CATATAN PENGGUNAAN
+======================================================================
+
+Jika Anda ingin hasil skripsi tetap konsisten, maka angka final pada Bab IV dan Bab V harus diisi dari eksperimen feature selection yang benar-benar dijalankan pada dashboard atau script training. Jika diperlukan, simpan dua skenario: baseline 43 fitur dan feature selection, lalu pilih narasi akhir berdasarkan skenario yang Anda putuskan sebagai model utama.

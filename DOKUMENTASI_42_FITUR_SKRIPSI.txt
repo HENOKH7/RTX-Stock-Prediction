@@ -1,0 +1,323 @@
+# ============================================================================
+# DOKUMENTASI LENGKAP 42 FITUR UNTUK SKRIPSI
+# Siap Di-Copy ke BAB III (Metodologi) atau BAB IV (Hasil dan Pembahasan)
+# ============================================================================
+
+## 3.X REKAYASA FITUR (FEATURE ENGINEERING)
+
+Rekayasa fitur adalah proses mengubah data mentah menjadi fitur yang lebih informatif 
+untuk meningkatkan kinerja model. Dalam penelitian ini, dilakukan ekstraksi 42 
+indikator teknikal yang dikelompokkan menjadi 7 kategori utama untuk menangkap 
+berbagai aspek pergerakan harga saham RTX Corporation.
+
+
+### 3.X.1 Moving Averages (6 Fitur - 14.29%)
+
+Moving averages digunakan untuk mengidentifikasi tren dan menghaluskan fluktuasi 
+harga jangka pendek. Penelitian ini menggunakan kombinasi Simple Moving Average 
+(SMA) dan Exponential Moving Average (EMA) dengan periode berbeda untuk menangkap 
+tren jangka pendek hingga jangka panjang.
+
+1. **SMA_10**: Simple Moving Average periode 10 hari
+   - Formula: Rata-rata harga penutupan 10 hari terakhir
+   - Fungsi: Mendeteksi tren jangka sangat pendek
+   
+2. **SMA_20**: Simple Moving Average periode 20 hari
+   - Formula: Rata-rata harga penutupan 20 hari terakhir
+   - Fungsi: Mendeteksi tren jangka pendek
+   
+3. **SMA_50**: Simple Moving Average periode 50 hari
+   - Formula: Rata-rata harga penutupan 50 hari terakhir
+   - Fungsi: Mendeteksi tren jangka menengah
+   
+4. **SMA_200**: Simple Moving Average periode 200 hari
+   - Formula: Rata-rata harga penutupan 200 hari terakhir
+   - Fungsi: Mendeteksi tren jangka panjang
+   
+5. **EMA_12**: Exponential Moving Average periode 12 hari
+   - Formula: Memberikan bobot lebih besar pada harga terbaru
+   - Fungsi: Lebih responsif terhadap perubahan harga dibanding SMA
+   
+6. **EMA_26**: Exponential Moving Average periode 26 hari
+   - Formula: Memberikan bobot lebih besar pada harga terbaru
+   - Fungsi: Komponen utama perhitungan MACD
+
+
+### 3.X.2 Momentum Indicators (6 Fitur - 14.29%)
+
+Indikator momentum mengukur kecepatan dan kekuatan pergerakan harga untuk 
+mengidentifikasi kondisi overbought/oversold dan momentum pergerakan harga.
+
+1. **RSI_14**: Relative Strength Index periode 14 hari
+   - Formula: RSI = 100 - (100 / (1 + RS)), dimana RS = Rata-rata Gain / Rata-rata Loss
+   - Range: 0-100
+   - Interpretasi: >70 (overbought), <30 (oversold)
+   - Fungsi: Mengidentifikasi kondisi jenuh beli atau jenuh jual
+   
+2. **MACD**: Moving Average Convergence Divergence
+   - Formula: MACD = EMA_12 - EMA_26
+   - Fungsi: Mendeteksi perubahan momentum dan arah tren
+   
+3. **MACD_Signal**: MACD Signal Line
+   - Formula: EMA 9 hari dari nilai MACD
+   - Fungsi: Menghasilkan sinyal beli/jual ketika bersilangan dengan MACD
+   
+4. **MACD_Histogram**: MACD Histogram
+   - Formula: MACD - MACD_Signal
+   - Fungsi: Visualisasi perbedaan antara MACD dan signal line
+   
+5. **Stochastic_K**: Stochastic Oscillator %K
+   - Formula: %K = 100 × [(C - L14) / (H14 - L14)]
+   - C = Harga penutupan terkini
+   - L14 = Harga terendah 14 hari
+   - H14 = Harga tertinggi 14 hari
+   - Range: 0-100
+   - Fungsi: Mengukur posisi harga penutupan relatif terhadap range harga
+   
+6. **Stochastic_D**: Stochastic Oscillator %D
+   - Formula: SMA 3 hari dari %K
+   - Fungsi: Signal line untuk Stochastic %K
+
+
+### 3.X.3 Volatility Indicators (7 Fitur - 16.67%)
+
+Indikator volatilitas mengukur variabilitas harga untuk mengidentifikasi periode 
+dengan risiko tinggi atau rendah.
+
+1. **BB_Upper_20**: Bollinger Band Upper periode 20 hari
+   - Formula: SMA_20 + (2 × Standard Deviation)
+   - Fungsi: Batas atas range harga normal
+   
+2. **BB_Middle_20**: Bollinger Band Middle periode 20 hari
+   - Formula: SMA_20
+   - Fungsi: Garis tengah Bollinger Bands
+   
+3. **BB_Lower_20**: Bollinger Band Lower periode 20 hari
+   - Formula: SMA_20 - (2 × Standard Deviation)
+   - Fungsi: Batas bawah range harga normal
+   
+4. **ATR_14**: Average True Range periode 14 hari
+   - Formula: Rata-rata True Range selama 14 hari
+   - True Range = Max(High-Low, |High-Close_prev|, |Low-Close_prev|)
+   - Fungsi: Mengukur volatilitas pasar
+   
+5. **BB_Width**: Bollinger Bands Width
+   - Formula: (BB_Upper - BB_Lower) / BB_Middle
+   - Fungsi: Mengukur lebar Bollinger Bands (volatilitas)
+   
+6. **BB_Position**: Bollinger Bands Position
+   - Formula: (Close - BB_Lower) / (BB_Upper - BB_Lower)
+   - Range: 0-1
+   - Fungsi: Posisi harga relatif dalam Bollinger Bands
+   
+7. **Volatility_30**: Historical Volatility periode 30 hari
+   - Formula: Standard Deviation dari return harian selama 30 hari
+   - Fungsi: Mengukur volatilitas historis
+
+
+### 3.X.4 Volume Indicators (5 Fitur - 11.90%)
+
+Indikator volume menganalisis aktivitas perdagangan untuk mengonfirmasi tren 
+dan mengidentifikasi tekanan beli/jual.
+
+1. **Volume_SMA_20**: Volume Simple Moving Average periode 20 hari
+   - Formula: Rata-rata volume perdagangan 20 hari
+   - Fungsi: Volume rata-rata sebagai baseline
+   
+2. **Volume_Ratio**: Volume Ratio
+   - Formula: Volume / Volume_SMA_20
+   - Fungsi: Membandingkan volume saat ini dengan rata-rata
+   - Interpretasi: >1 (volume tinggi), <1 (volume rendah)
+   
+3. **OBV**: On-Balance Volume
+   - Formula: OBV_hari_ini = OBV_kemarin + (Volume × sign(Close - Close_prev))
+   - Fungsi: Volume kumulatif yang naik saat harga naik dan turun saat harga turun
+   
+4. **Volume_Price_Trend**: Volume Price Trend (VPT)
+   - Formula: VPT = VPT_prev + [Volume × (Close - Close_prev) / Close_prev]
+   - Fungsi: Mengukur tren volume terhadap perubahan harga
+   
+5. **MFI_14**: Money Flow Index periode 14 hari
+   - Formula: 100 - (100 / (1 + Money Flow Ratio))
+   - Money Flow Ratio = Positive Money Flow 14 hari / Negative Money Flow 14 hari
+   - Range: 0-100
+   - Fungsi: RSI yang mempertimbangkan volume (volume-weighted RSI)
+
+
+### 3.X.5 Price Dynamics (9 Fitur - 21.43%)
+
+Fitur dinamika harga menangkap karakteristik pergerakan dan pola harga candlestick.
+
+1. **Price_ROC_10**: Price Rate of Change periode 10 hari
+   - Formula: [(Close - Close_10_hari_lalu) / Close_10_hari_lalu] × 100
+   - Fungsi: Persentase perubahan harga dalam 10 hari
+   
+2. **High_Low_Ratio**: High to Low Ratio
+   - Formula: High / Low
+   - Fungsi: Mengukur range harga intraday
+   
+3. **Close_Open_Ratio**: Close to Open Ratio
+   - Formula: Close / Open
+   - Fungsi: Mendeteksi kekuatan bullish (>1) atau bearish (<1)
+   
+4. **Intraday_Range**: Intraday Range
+   - Formula: (High - Low) / Close
+   - Fungsi: Volatilitas intraday dinormalisasi
+   
+5. **Distance_to_SMA50**: Distance to SMA 50
+   - Formula: (Close - SMA_50) / SMA_50
+   - Fungsi: Deviasi harga dari tren jangka menengah
+   
+6. **Price_Acceleration**: Price Acceleration
+   - Formula: Diff(Diff(Close))
+   - Fungsi: Laju perubahan momentum harga (turunan kedua)
+   
+7. **Upper_Shadow**: Upper Shadow
+   - Formula: High - Max(Open, Close)
+   - Fungsi: Panjang shadow atas candlestick (tekanan jual)
+   
+8. **Lower_Shadow**: Lower Shadow
+   - Formula: Min(Open, Close) - Low
+   - Fungsi: Panjang shadow bawah candlestick (tekanan beli)
+   
+9. **Body_Size**: Candlestick Body Size
+   - Formula: |Close - Open|
+   - Fungsi: Ukuran body candlestick (kekuatan pergerakan)
+
+
+### 3.X.6 Lag Features (6 Fitur - 14.29%)
+
+Lag features menyediakan informasi historis harga penutupan untuk menangkap 
+temporal patterns dan dependencies.
+
+1. **Lag_1**: Harga penutupan 1 hari sebelumnya
+   - Formula: Close(t-1)
+   - Fungsi: Harga hari sebelumnya
+   
+2. **Lag_2**: Harga penutupan 2 hari sebelumnya
+   - Formula: Close(t-2)
+   - Fungsi: Menangkap pola 2 hari
+   
+3. **Lag_3**: Harga penutupan 3 hari sebelumnya
+   - Formula: Close(t-3)
+   - Fungsi: Menangkap pola 3 hari
+   
+4. **Lag_5**: Harga penutupan 5 hari sebelumnya
+   - Formula: Close(t-5)
+   - Fungsi: Menangkap pola mingguan
+   
+5. **Lag_10**: Harga penutupan 10 hari sebelumnya
+   - Formula: Close(t-10)
+   - Fungsi: Menangkap pola 2 minggu
+   
+6. **Lag_20**: Harga penutupan 20 hari sebelumnya
+   - Formula: Close(t-20)
+   - Fungsi: Menangkap pola bulanan
+
+
+### 3.X.7 Temporal Features (3 Fitur - 7.14%)
+
+Fitur temporal menangkap pola musiman dan siklus waktu dalam perdagangan saham.
+
+1. **Day_of_Week**: Hari dalam Seminggu
+   - Range: 0-6 (0=Senin, 6=Minggu)
+   - Fungsi: Menangkap efek hari perdagangan (Monday effect, Friday effect)
+   
+2. **Month**: Bulan
+   - Range: 1-12
+   - Fungsi: Menangkap seasonality bulanan (January effect, year-end rally)
+   
+3. **Quarter**: Kuartal
+   - Range: 1-4
+   - Fungsi: Menangkap pola kuartalan (earnings season, quarterly reports)
+
+
+## TABEL RINGKASAN FITUR
+
+┌─────┬────────────────────────────┬─────────┬────────────┬──────────────────────┐
+│ No  │ Kategori Fitur             │ Jumlah  │ Persentase │ Fungsi Utama         │
+├─────┼────────────────────────────┼─────────┼────────────┼──────────────────────┤
+│ 1   │ Moving Averages            │    6    │  14.29%    │ Deteksi Tren         │
+│ 2   │ Momentum Indicators        │    6    │  14.29%    │ Kekuatan Pergerakan  │
+│ 3   │ Volatility Indicators      │    7    │  16.67%    │ Pengukuran Risiko    │
+│ 4   │ Volume Indicators          │    5    │  11.90%    │ Konfirmasi Tren      │
+│ 5   │ Price Dynamics             │    9    │  21.43%    │ Pola Candlestick     │
+│ 6   │ Lag Features               │    6    │  14.29%    │ Temporal Patterns    │
+│ 7   │ Temporal Features          │    3    │   7.14%    │ Seasonality          │
+├─────┼────────────────────────────┼─────────┼────────────┼──────────────────────┤
+│     │ TOTAL                      │   42    │ 100.00%    │                      │
+└─────┴────────────────────────────┴─────────┴────────────┴──────────────────────┘
+
+
+## JUSTIFIKASI PEMILIHAN 42 FITUR
+
+Pemilihan 42 fitur teknikal dalam penelitian ini didasarkan pada beberapa 
+pertimbangan:
+
+1. **Komprehensif**: Mencakup semua aspek analisis teknikal (tren, momentum, 
+   volatilitas, volume, dan pola harga)
+
+2. **Multi-Timeframe**: Menggunakan berbagai periode waktu (10, 14, 20, 50, 200 hari) 
+   untuk menangkap pola jangka pendek hingga jangka panjang
+
+3. **Komplementer**: Setiap kategori fitur memberikan informasi yang berbeda dan 
+   saling melengkapi:
+   - Moving Averages: Arah tren
+   - Momentum: Kekuatan tren
+   - Volatility: Risiko pergerakan
+   - Volume: Konfirmasi tren
+   - Price Dynamics: Detail pergerakan harga
+   - Lag Features: Pola historis
+   - Temporal: Pola musiman
+
+4. **Validated**: Indikator yang dipilih adalah indikator standar industri yang 
+   telah terbukti efektif dalam penelitian-penelitian sebelumnya (Jange, 2022; 
+   Chen & Ge, 2019)
+
+5. **Dimensionality**: Jumlah 42 fitur optimal untuk dataset dengan 752 sampel 
+   (rasio sampel:fitur ≈ 18:1), menghindari curse of dimensionality
+
+
+## PREPROCESSING FITUR
+
+Setelah 42 fitur diekstraksi, dilakukan preprocessing sebagai berikut:
+
+1. **Handling Missing Values**: Karena beberapa indikator memerlukan periode minimum 
+   (misalnya SMA_200 memerlukan 200 hari data), baris dengan nilai missing dihapus 
+   menggunakan dropna()
+
+2. **Feature Scaling**: RobustScaler digunakan untuk normalisasi fitur, yang robust 
+   terhadap outliers dan menggunakan median dan IQR (Interquartile Range) sebagai 
+   statistik, cocok untuk data finansial yang seringkali mengandung outliers
+
+3. **Validation**: Tiga layer validasi diterapkan:
+   - Layer 1: Replace infinity values dengan NaN
+   - Layer 2: Fill NaN dengan median
+   - Layer 3: Clip outliers pada ±10 standard deviations
+
+
+## IMPLEMENTASI TEKNIS
+
+Semua 42 fitur diimplementasikan menggunakan Python dengan library:
+- pandas: Manipulasi data dan rolling window calculations
+- numpy: Operasi numerik
+- ta (Technical Analysis): Library standar untuk indikator teknikal
+
+Contoh implementasi Moving Average:
+```python
+df['SMA_20'] = df['Close'].rolling(window=20, min_periods=1).mean()
+df['EMA_12'] = df['Close'].ewm(span=12, adjust=False).mean()
+```
+
+Contoh implementasi RSI:
+```python
+delta = df['Close'].diff()
+gain = delta.where(delta > 0, 0).rolling(window=14).mean()
+loss = -delta.where(delta < 0, 0).rolling(window=14).mean()
+rs = gain / loss
+df['RSI_14'] = 100 - (100 / (1 + rs))
+```
+
+============================================================================
+END OF DOCUMENTATION
+============================================================================

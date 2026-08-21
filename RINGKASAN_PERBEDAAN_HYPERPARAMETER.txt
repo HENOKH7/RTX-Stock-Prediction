@@ -1,0 +1,143 @@
+RINGKASAN PERBEDAAN SIGNIFIKAN: TESIS vs KODE AKTUAL
+================================================================
+
+HYPERPARAMETER COMPARISON TABLE
+================================================================
+
+Parameter              Template (Tesis)    Kode Aktual      Status    Perubahan
+─────────────────────────────────────────────────────────────────────────────
+n_estimators           300                 500              ❌        +67%
+max_depth              4                   7                ❌❌❌    +75% (CRITICAL!)
+learning_rate          0.05                0.08             ❌        +60%
+min_child_weight       15                  10               ❌        -33%
+gamma                  0.3                 0.0              ❌❌❌    HILANG 100%!
+reg_alpha              0.5                 0.0              ❌❌❌    HILANG 100%!
+reg_lambda             1.0                 1.0              ✓         SAMA
+subsample              0.8                 0.8              ✓         SAMA
+colsample_bytree       0.8                 0.8              ✓         SAMA
+
+
+HASIL METRIK COMPARISON
+================================================================
+
+Metrik                 Tesis (BAB IV)      Kode Aktual      Perbedaan        Severity
+─────────────────────────────────────────────────────────────────────────────────────
+MAPE                   1.10%               1.2473%          +13.4% BURUK      🔴 CRITICAL
+R² Score               0.9977              0.9972           -0.4%             🟡 Minor
+MAE                    $0.88               $1.00            +13.6% TINGGI     🔴 Signifikan
+RMSE                   $1.38               $1.50            +8.7% TINGGI      🟡 Moderate
+Directional Acc        52.74%              48.42%           -5.95% RENDAH     🟡 Moderate
+
+
+PARAMETER YANG PALING BERBAHAYA (TOP 3)
+================================================================
+
+1. MAX_DEPTH: 4 → 7 (+75%)
+   ├─ Implikasi: Tree depth meningkat drastis
+   ├─ Risiko: Overfitting pada training data
+   ├─ Bukti: Directional accuracy turun 52.74% → 48.42%
+   └─ Status: HARUS DIPERBAIKI
+
+2. GAMMA: 0.3 → 0.0 (-100%)
+   ├─ Implikasi: Hilang constraint minimum loss reduction
+   ├─ Risiko: Model bisa membuat split yang tidak perlu
+   ├─ Bukti: Metrik lebih buruk MAPE 1.10% → 1.2473%
+   └─ Status: HARUS DIKEMBALIKAN
+
+3. REG_ALPHA: 0.5 → 0.0 (-100%)
+   ├─ Implikasi: Hilang L1 regularization (Lasso)
+   ├─ Risiko: Model tidak melakukan feature selection
+   ├─ Bukti: Kompleksitas meningkat tanpa benefit
+   └─ Status: HARUS DIKEMBALIKAN
+
+
+IMPACT ANALYSIS
+================================================================
+
+If Kode Aktual (max_depth=7) digunakan:
+  ✗ Thesis akan publish MAPE 1.10% (claim in BAB IV)
+  ✗ Reviewer akan reproduce dengan kode aktual → dapat 1.2473%
+  ✗ Discrepancy 13.4% → Pertanyaan credit/integrity
+  ✗ Risk: Paper rejected atau revitation major
+
+If Kode diubah ke Template (max_depth=4):
+  ✓ Code akan match BAB IV documentation
+  ✓ Reviewer dapat hasil same 1.10%
+  ✓ Reproducibility terjamin
+  ✓ No integrity issues
+
+
+PERUBAHAN YANG DIPERLUKAN
+================================================================
+
+File: dashboard_app_advanced.py
+Location: Lines 479-497 (Function train_model)
+
+CURRENT (WRONG):
+    model = XGBRegressor(
+        n_estimators=500,           ← SALAH
+        max_depth=7,                ← SALAH KRITIS
+        learning_rate=0.08,         ← SALAH
+        min_child_weight=10,        ← SALAH
+        gamma=0.0,                  ← SALAH KRITIS
+        subsample=0.8,
+        colsample_bytree=0.8,
+        reg_alpha=0.0,              ← SALAH KRITIS
+        reg_lambda=1.0,
+        ...
+    )
+
+SHOULD BE (CORRECT):
+    model = XGBRegressor(
+        n_estimators=300,           ← CORRECT
+        max_depth=4,                ← CORRECT KRITIS
+        learning_rate=0.05,         ← CORRECT
+        min_child_weight=15,        ← CORRECT
+        gamma=0.3,                  ← CORRECT KRITIS
+        subsample=0.8,
+        colsample_bytree=0.8,
+        reg_alpha=0.5,              ← CORRECT KRITIS
+        reg_lambda=1.0,
+        ...
+    )
+
+
+RECOMMENDED ACTION PLAN
+================================================================
+
+PHASE 1 - DECISION (DO TODAY):
+  1. Tentukan: Hyperparameter mana yang benar-benar digunakan saat proposal?
+  2. Cek: File history, git log, atau email discussions
+  3. Decide: Update code ke template ATAU update template ke code DENGAN JUSTIFIKASI TEKNIS?
+
+PHASE 2 - IMPLEMENTATION (DO THIS WEEK):
+  1. Update dashboard_app_advanced.py dengan hyperparameter final
+  2. Update calculate_mape_*.py jika ada
+  3. Jalankan full calculation ulang
+  4. Verifikasi metrik sesuai ekspektasi
+
+PHASE 3 - DOCUMENTATION (DO THIS WEEK):
+  1. Update BAB_IV_TEMPLATE_LENGKAP.md dengan hasil final
+  2. Update SKRIPSI.docx dengan BAB 4 content final
+  3. Pastikan consistency semua file
+
+PHASE 4 - VALIDATION (DO BEFORE SUBMISSION):
+  1. Run comprehensive tests
+  2. Verify reproducibility dengan external validator
+  3. Check semua cross-references
+  4. Final review sebelum sidang
+
+
+STATUS RECOMMENDATION
+================================================================
+
+🔴 CRITICAL - MUST FIX BEFORE FINAL DEFENSE
+
+Perbedaan ini bisa menjadi masalah besar jika:
+- Reviewer meminta reproduce hasil
+- Sidang penguji menanyakan validasi
+- Paper diminta untuk publikasi
+
+Saran: Jalankan perbaikan segera dengan transparent documentation
+tentang alasan perubahan dan verifikasi hasil baru.
+

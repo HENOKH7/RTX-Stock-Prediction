@@ -1,0 +1,16 @@
+POIN REVISI SEMINAR PROPOSAL
+
+1. NAHUMI (penguji)
+- Analisa multi time frame
+- Lakukan tuning parameter SMA dll
+- Tambahkan aspek non teknikal (misalnya news dan kekuatan news)
+
+2. LIYANDO (pembimbing)
+- Pada latar belakang harus dimasukan juga kutipan dari sumber-sumber yang ada dalam paragraph tersebut
+- Fokus pada satu rumusan masalah saja
+
+3. NOVERA (penguji)
+- Analisis teknikal, fundamental. dan sentiment pasar (kebaruan penelitian)
+- Alasan pemilihan XGboost
+- Data training dan data testing (periode Waktu)
+- Dashboard app

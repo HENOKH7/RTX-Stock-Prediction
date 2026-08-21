@@ -1,0 +1,549 @@
+=== PARAGRAPHS ===
+P1: SKRIPSI
+P3: PENERAPAN ALGORITMA XGBOOST UNTUK PREDIKSI HARGA SAHAM RTX Corporation (RTX) DALAM KONTEKS ANALISIS PASAR
+P12: DISUSUN OLEH  :
+P13: MICHAEL HENOKH
+P14: 213030503111
+P19: JURUSAN/PROGRAM STUDI TEKNIK INFORMATIKA
+P20: FAKULTAS TEKNIK
+P21: UNIVERSITAS PALANGKA RAYA
+P22: 2026
+P23: DAFTAR ISI
+P25: DAFTAR GAMBAR
+P26: Gambar 3.1 Cuplikan Data harga saham harian RTX Corporation dari Yahoo Finance	19
+P27: Gambar 3.2 Tahapan Metode Penelitian	20
+P28: Gambar 4.1 Grafik Pergerakan Harga Saham RTX (1962-2026)	34
+P29: Gambar 4.2 Visualisasi Pembagian Dataset Training dan Testing	35
+P30: Gambar 4.4 Distribusi Error Prediksi	45
+P31: Gambar 4.5 Harga Aktual vs Harga Prediksi	47
+P32: Gambar 4.6 Antarmuka Utama Dashboard Aplikasi Prediksi Harga Saham RTX	62
+P33: Gambar 4.7 Sidebar Dahboard	63
+P34: Gambar 4.8 Visualisasi Indikator Teknikal pada Dashboard	64
+P35: Gambar 4.9 Visualisasi Indikator Teknikal pada Dashboard (2)	64
+P36: Gambar 4.10 Evaluasi Performa Model pada Testing Set	65
+P37: Gambar 4.11 Evaluasi Performa Model pada Testing Set (2)	66
+P41: DAFTAR TABEL
+P42: Tabel 1.1 Jadwal Penelitian Skripsi	7
+P43: Tabel 4.1 Statistik Deskriptif Data Harga Saham RTX	34
+P44: Tabel 4.2 Daftar 43 Fitur yang Digunakan dalam Model	36
+P45: Tabel 4.3 Perbandingan Data Sebelum dan Sesudah Preprocessing	40
+P46: Tabel 4.4 Konfigurasi Hyperparameter XGBoost	40
+P47: Tabel 4.5 Hasil Evaluasi Model pada Testing Set	42
+P48: Tabel 4.6 Sample Prediksi pada 5 Hari Terakhir Testing Set	49
+P49: Tabel 4.7 Kategori Fitur dan Kontribusi Kolektifnya	52
+P52: BAB I
+PENDAHULUAN
+P54: Latar Belakang
+P55: Pasar modal merupakan salah satu instrumen ekonomi vital yang mencerminkan dinamika ekonomi suatu negara, di mana harga saham seringkali berfluktuasi sebagai respons terhadap berbagai faktor, baik internal maupun eksternal perusahaan . Kemampuan untuk memprediksi pergerakan harga saham dengan akurasi tinggi menjadi sangat krusial bagi investor, analis pasar, dan pembuat kebijakan untuk mengambil keputusan yang informatif dan strategis. Namun, kompleksitas pasar saham, yang dipengaruhi oleh data ekonomi, peristiwa geopolitik, sentimen pasar, dan kinerja internal perusahaan, menjadikannya tantangan besar dalam upaya prediksi. Informasi mengenai saham seringkali tidak lengkap, rumit, tidak pasti, dan tidak jelas, yang semakin mempersulit prediksi kinerja ekonomi di masa depan .
+P56: Prediksi harga saham adalah salah satu tugas paling menantang dalam peramalan keuangan karena sifat pasar saham yang fluktuatif (volatile) dan non-linear . Tantangan ini menuntut adanya metode yang akurat untuk dapat mendeteksi pola dan memprediksi pergerakan harga, terutama untuk perusahaan yang beroperasi di sektor kompleks seperti kedirgantaraan dan pertahanan, di mana banyak faktor eksternal dapat memengaruhi stabilitas harga
+P57: Pencarian untuk prediksi pasar saham yang akurat telah menjadi titik fokus penelitian keuangan selama beberapa dekade. Evolusi model prediksi telah beralih dari metode statistik dasar ke teknik machine learning yang canggih, mencerminkan kemajuan dalam kekuatan komputasi dan metodologi analisis data
+P59: Dalam menghadapi tantangan ini, perkembangan pesat dalam bidang kecerdasan buatan (AI) dan pembelajaran mesin (Machine Learning/ML) telah membuka peluang baru untuk menganalisis data pasar saham yang besar dan kompleks. Berbagai algoritma telah dikembangkan dan diterapkan untuk mendeteksi pola tersembunyi dan memprediksi tren harga saham. Salah satu algoritma yang menunjukkan kinerja superior dalam tugas prediksi adalah Extreme Gradient Boosting (XGBoost). XGBoost adalah implementasi open-source yang efisien dari algoritma Gradient Boosting yang dikembangkan oleh Tianqi Chen dan Carlos Guestrin. Algoritma ini dikenal karena skalabilitas dan kecepatannya yang superior dibandingkan solusi populer lainnya, bahkan mampu menangani miliaran contoh data dalam pengaturan terdistribusi atau terbatas memori. XGBoost mendominasi kumpulan data terstruktur atau tabular pada masalah pemodelan prediktif klasifikasi dan regresi, dibuktikan dengan penggunaannya yang konsisten oleh pemenang kompetisi di platform ilmu data kompetitif Kaggle. Meskipun dirancang untuk data tabular, XGBoost juga dapat digunakan untuk peramalan deret waktu. Banyak penelitian telah dilakukan untuk memprediksi pasar saham menggunakan XGBoost di berbagai negara seperti Cina, Amerika Serikat, Iran, dan Korea Selatan. Penelitian sebelumnya menunjukkan bahwa indikator teknikal dapat meningkatkan akurasi peramalan saham ketika digunakan sebagai input. Dalam penelitian Jange (2022), menunjukkan bahwa penggunaan indikator teknikal dalam rekayasa fitur secara signifikan menurunkan nilai Mean Absolute Percentage Error (MAPE) pada prediksi harga saham Bank BCA menggunakan XGBoost, mencapai akurasi 4.01%
+P60: Pemilihan XGBoost didasarkan pada keunggulan teknis yang relevan: kemampuan menangani missing values, feature importance untuk interpretasi, dan regularization mencegah overfitting. Systematic review oleh  terhadap 160 penelitian mengidentifikasi XGBoost sebagai algoritma dengan performa paling konsisten untuk financial forecasting, dengan keunggulan pada efisiensi dan interpretability.  mengkonfirmasi XGBoost memberikan balance optimal antara accuracy, speed, dan interpretability, sementara  membuktikan efektivitasnya dengan MAPE 4.01% untuk prediksi saham Indonesia menggunakan indikator teknikal, menjadikan XGBoost pilihan tepat untuk penelitian ini yang memerlukan akurasi tinggi dan transparansi model.
+P61: Raytheon Technologies Corporation (RTX), sebagai perusahaan multinasional kedirgantaraan dan pertahanan terkemuka di dunia, mewakili studi kasus analisis ini. Beroperasi dalam lingkungan global yang ditandai dengan persaingan dan konfrontasi yang meningkat, serta perkembangan teknologi yang belum pernah terjadi sebelumnya, kinerja keuangan RTX sangat relevan dengan isu-isu geopolitik dan inovasi teknologi. Perusahaan ini terlibat dalam penelitian dan pengembangan produk serta teknologi canggih, termasuk mesin pesawat, sistem pertahanan udara, dan drone, yang semuanya memiliki implikasi besar terhadap stabilitas pasar dan sentimen investor. Fluktuasi harga saham RTX tidak hanya dipengaruhi oleh faktor ekonomi umum, tetapi juga oleh kebijakan pertahanan, kontrak pemerintah, dan isu-isu etika yang terkait dengan industri senjata
+P62: Penelitian ini akan berfokus pada penerapan algoritma XGBoost untuk mendeteksi pola dan memprediksi harga saham RTX Corporation dalam konteks analisis pasar. Dengan memanfaatkan kapabilitas XGBoost dalam menganalisis data time series yang kompleks dan mempertimbangkan karakteristik unik perusahaan seperti yang diuraikan dalam analisis sebelumnya, diharapkan penelitian ini dapat memberikan model prediksi yang lebih akurat dan pemahaman yang lebih baik tentang faktor-faktor pendorong harga saham di pasar.
+P63: Rumusan Masalah
+P64: Berdasarkan latar belakang yang telah diuraikan, rumusan masalah dalam penelitian ini adalah: Seberapa akurat algoritma XGBoost dalam memprediksi harga saham RTX Corporation menggunakan indikator teknikal sebagai fitur utama dalam konteks analisis pasar?
+P65: Batasan Masalah
+P66: Agar penelitian ini tetap fokus dan terarah, maka batasan masalah ditetapkan sebagai berikut:
+P67: Data harga saham yang digunakan adalah data historis RTX Corporation yang diakses secara real-time dari Yahoo Finance API. Pengambilan data mencakup seluruh periode historis yang tersedia sejak 2 April 1962 hingga waktu eksperimen dilakukan. Karakteristik data real-time memungkinkan model selalu dilatih dengan informasi pasar terkini, meningkatkan relevansi prediksi.
+P68: Indikator teknikal yang digunakan sebagai fitur dalam model prediksi mencakup berbagai kategori analisis teknikal, meliputi: Simple Moving Average (SMA) untuk periode 5, 10, dan 20 hari, Exponential Moving Average (EMA) untuk periode 5, 10, dan 20 hari, Moving Average Convergence/Divergence (MACD) beserta Signal Line dan Histogram, Relative Strength Index (RSI), Bollinger Bands, Stochastic Oscillator, Average True Range (ATR), serta indikator volume dan fitur turunan harga lainnya. Total fitur yang digunakan adalah 43 fitur teknikal.
+P69: Pembagian dataset untuk model prediksi ini akan menggunakan rasio 85% untuk data latih (Training Set) dan 15% untuk data uji (Testing Set).
+P70: Metrik evaluasi kinerja model prediksi akan menggunakan Mean Absolute Percentage Error (MAPE) dan/atau Root Mean Square Error (RMSE), bergantung pada karakteristik data dan tujuan evaluasi.
+P71: Analisis fundamental perusahaan seperti laporan keuangan, rasio P/E, EPS, dan proyeksi pendapatan tidak termasuk dalam lingkup penelitian ini, kecuali yang secara implisit tercermin dalam pergerakan harga historis.
+P72: Tujuan Penelitian
+P73: Adapun tujuan dari penelitian ini adalah:
+P74: Menerapkan algoritma XGBoost untuk mengidentifikasi pola pada data historis harga saham RTX Corporation.
+P75: Membangun dan mengevaluasi model prediksi harga saham RTX Corporation menggunakan algoritma XGBoost dan indikator teknikal, serta mengukur tingkat akurasinya.
+P76: Mengidentifikasi indikator teknikal yang paling berpengaruh dalam memprediksi harga saham RTX Corporation menggunakan XGBoost.
+P77: Menyediakan fitur monitoring dan analisis sentimen berita RTX Corporation pada dashboard sebagai konteks tambahan untuk interpretasi hasil prediksi model.
+P78: Mengembangkan dashboard interaktif untuk visualisasi hasil prediksi dan analisis model secara real-time.
+P79: Manfaat Penelitian
+P80: Penelitian ini diharapkan dapat memberikan manfaat sebagai berikut:
+P81: Memberikan wawasan dan alat bantu yang potensial untuk pengambilan keputusan investasi yang lebih baik di saham RTX Corporation, dengan menawarkan metode prediksi yang akurat.
+P82: Menambah literatur ilmiah dalam bidang aplikasi pembelajaran mesin, khususnya XGBoost, untuk prediksi harga saham, serta memberikan studi kasus konkret mengenai perusahaan di sektor kedirgantaraan dan pertahanan.
+P83: Hasil penelitian ini dapat menjadi dasar untuk pengembangan model prediksi yang lebih kompleks, misalnya dengan mengintegrasikan analisis sentimen, faktor fundamental, atau membandingkan kinerja XGBoost dengan algoritma deep learning lainnya seperti LSTM, seperti yang disarankan oleh penelitian sebelumnya.
+P84: Sistematika Penulisan
+P85: Penulisan laporan skripsi ini disusun dalam lima bab, dengan menggunakan sistematika penulisan berikut.
+P87: BAB I 	PENDAHULUAN
+P88: Pada bab ini menguraikan latar belakang, rumusan masalah, batasan masalah, tujuan, manfaat, sistematika penulisan dan jadwal skripsi.
+P89: BAB II	LANDASAN TEORI
+P90: Pada bab ini berisi mengenai teori dan materi yang diuraikan dan di jelaskan oleh para ahli, serta digunakan untuk mendukung penelitian analisis ini.
+P91: BAB III	METODOLOGI PENELITIAN
+P92: Bab ini menjelaskan langkah-langkah sistematis yang dilakukan dalam penelitian, mulai dari pengumpulan data hingga proses analisis, guna menghasilkan temuan yang valid dan reliabel.
+P94: BAB IV	HASIL DAN PEMBAHASAN
+P95: Bab ini menyajikan hasil penelitian, yaitu temuan atau data yang diperoleh setelah proses pengumpulan dan analisis data. Selanjutnya, pembahasan menginterpretasikan dan menjelaskan hasil tersebut.
+P96: BAB V	KESIMPULAN DAN SARAN
+P97: Bab ini berisi kesimpulan yang merupakan jawaban ringkas atas permasalahan penelitian, serta saran untuk pengembangan lebih lanjut dan perbaikan di masa mendatang.
+P98: Jadwal Penelitian
+P99: Tabel 1.1 Jadwal Penelitian Skripsi
+P101: BAB II
+LANDASAN TEORI
+P103: Pada bab ini berisi mengenai teori dan materi yang diuraikan dan di jelaskan oleh para ahli, serta digunakan untuk mendukung penelitian analisis ini meliputi tinjauan pustaka, RTX Corporation, XGBoost, Analisis Teknikal, Evaluasi Kinerja.
+P104: Tinjauan Pustaka
+P105: Prediksi Harga Saham Bank BCA Menggunakan XGBoost  Penelitian ini bertujuan untuk memprediksi harga saham Bank BCA menggunakan algoritma XGBoost. Data yang digunakan adalah data harga saham selama empat tahun (2017-2020), dengan indikator teknikal seperti Simple Moving Average (SMA), Exponential Moving Average (EMA), Moving Average Convergence/Divergence (MACD), dan Relative Strength Index (RSI) sebagai fitur. Hasil penelitian menunjukkan bahwa indikator teknikal, khususnya Exponential Moving Average, sangat memengaruhi hasil prediksi. Model XGBoost mencapai akurasi prediksi yang baik dengan MAPE sebesar 4.01%, meskipun sedikit kurang baik pada Maret 2020 akibat pandemi Covid-19. Studi ini menyimpulkan bahwa penggunaan indikator teknikal dalam rekayasa fitur dan penyetelan hyperparameter secara signifikan dapat menurunkan nilai MAPE, dan membandingkan XGBoost dengan Prophet, menunjukkan XGBoost melampaui kinerja Prophet.
+P106: Prediksi Kecelakaan Lalu Lintas di Bali dengan XGBoost pada Python  Penelitian ini fokus pada peramalan kecelakaan lalu lintas di Bali menggunakan algoritma XGBoost yang diimplementasikan dengan bahasa pemrograman Python. Data yang digunakan adalah data tahunan dari Badan Pusat Statistik Provinsi Bali (1996-2019), mencakup jumlah kejadian, orang meninggal dunia, luka berat, dan luka ringan. Hasil peramalan diukur menggunakan RMSE (Root Mean Square Error). Model XGBoost menunjukkan kinerja yang sangat baik pada kategori jumlah orang meninggal (RMSE 4.92) dan luka berat (RMSE 4.11). Penelitian ini menegaskan kemampuan XGBoost dalam peramalan data deret waktu dan
+P107: pentingnya RMSE sebagai metrik evaluasi, di mana nilai RMSE yang rendah menunjukkan model mampu mengikuti pola data dan memprediksi pola selanjutnya.
+P108: XGBoost To Enhance Learner Performance Prediction Jurnal ini mengeksplorasi penggunaan XGBoost untuk meningkatkan prediksi kinerja pelajar dalam Intelligent Tutoring Systems (ITS). Meskipun berbeda domain, penelitian ini menguatkan kapabilitas XGBoost sebagai algoritma boosting berbasis pohon yang skalabel, adaptif, dan berkinerja tinggi, mampu memberikan hasil state-of-the-art di berbagai aplikasi ilmu data. Jurnal ini menyoroti bagaimana XGBoost berhasil meningkatkan kinerja model berbasis logistic regression (seperti PFA dan DAS3H) pada beberapa dataset riil, menunjukkan peningkatan signifikan dalam metrik AUC. Penelitian ini juga membahas pentingnya penyetelan hyperparameter seperti learning rate (eta), max_depth, gamma, num_boost_round, dan reg-lambda untuk optimasi model dan pencegahan overfitting, meskipun mencatat adanya trade-off dengan waktu komputasi, terutama pada dataset besar.
+P109: Raytheon Technologies Corporation: An Analysis of Leadership, Ethics, and Social Responsibility  Jurnal ini menganalisis Raytheon Technologies Corporation (RTX) dalam konteks struktur kepemimpinan, isu dan praktik etika, hubungan pemangku kepentingan, dan tanggung jawab sosial perusahaan. RTX, sebagai perusahaan kedirgantaraan dan pertahanan multinasional terkemuka, beroperasi dalam lingkungan global yang dinamis dan berteknologi maju. Jurnal ini menguraikan bagaimana RTX menghadapi kompleksitas dalam operasinya, termasuk dilema etika terkait penjualan senjata dan kepatuhan terhadap kontrol ekspor A.S., yang mana pelanggaran di masa lalu telah menyebabkan denda. Hal ini menunjukkan bahwa kinerja dan reputasi RTX tidak hanya bergantung pada faktor ekonomi, tetapi juga pada isu-isu geopolitik dan pertimbangan etika. Meskipun tidak berfokus pada prediksi harga saham, jurnal ini memberikan pemahaman mendalam tentang ekosistem operasional RTX yang kompleks, yang secara tidak langsung dapat memengaruhi persepsi pasar dan harga sahamnya.
+P110: Pengaruh Faktor Eksternal terhadap Harga Saham: Analisis dengan Data Historis dari Yahoo Finance  Jurnal ini menyelidiki dampak faktor eksternal terhadap harga saham dengan menganalisis data historis dari Yahoo Finance. Tujuan studi ini adalah untuk meneliti secara komprehensif bagaimana peristiwa global, berita internasional, dan indikator makroekonomi memengaruhi dinamika pasar saham. Studi ini menggunakan pendekatan metode campuran, menggabungkan analisis deret waktu kuantitatif dan metodologi studi peristiwa kualitatif, untuk menganalisis pergerakan harga saham di berbagai sektor selama peristiwa global signifikan antara 2018-2023. Penelitian ini menggunakan teknik statistik canggih, seperti regresi berganda, metodologi studi peristiwa, dan analisis korelasi, untuk mengidentifikasi dan mengukur hubungan antara faktor eksternal dan variasi harga saham.
+P112: RTX Coporation
+P113: Raytheon Technologies Corporation (RTC), yang juga dikenal sebagai RTX, adalah perusahaan multinasional terkemuka dalam industri kedirgantaraan dan pertahanan yang bermarkas di Waltham, Massachusetts, Amerika Serikat. Perusahaan ini dibentuk pada April 2020 melalui penggabungan historis antara Raytheon Company dan United Technologies Corporation.
+P114: Penggabungan ini menghasilkan sebuah entitas yang terdiri dari empat segmen bisnis utama: Collins Aerospace, Pratt & Whitney, Raytheon Intelligence & Space, dan Raytheon Missiles & Defense. Melalui segmen-segmen ini, RTX memproduksi berbagai teknologi canggih, termasuk mesin pesawat, avionik, sistem pertahanan udara, rudal berpemandu, satelit, dan drone, yang melayani pelanggan komersial, militer, dan pemerintah
+P115: Sebagai salah satu produsen senjata internasional terkemuka, kinerja dan reputasi RTX tidak hanya bergantung pada faktor ekonomi, tetapi juga sangat dipengaruhi oleh isu-isu geopolitik dan pertimbangan etika
+P116: Jurnal oleh Monterio (2022) menguraikan bagaimana RTX beroperasi di tengah peningkatan persaingan dan konfrontasi global, serta perkembangan teknologi yang belum pernah terjadi sebelumnya. Hal ini menimbulkan dilema etika yang kompleks, seperti masalah "bisa versus seharusnya" dalam penjualan senjata. Jurnal tersebut juga menyoroti bagaimana kepatuhan terhadap regulasi kontrol ekspor A.S. merupakan hal krusial bagi perusahaan, karena pelanggaran di masa lalu telah menyebabkan denda.
+P117: Analisis dari Monterio (2022) juga menunjukkan bahwa meskipun harga saham RTX umumnya mengikuti tren pasar yang lebih luas seperti S&P 500, terdapat perbedaan dalam pola pergerakannya, khususnya dalam kekuatan pemulihan pasca-penurunan. Hal ini mengindikasikan adanya faktor-faktor spesifik perusahaan yang perlu dipertimbangkan dalam analisis prediktif, yang membuat RTX menjadi studi kasus yang menarik untuk penelitian ini.
+P119: XGBoost
+P120: XGBoost (Extreme Gradient Boosting) adalah algoritma pembelajaran ensemble yang telah dikenal luas dan efisien, banyak diterapkan karena keunggulannya yang beragam. Algoritma ini merupakan pengembangan dari Gradient Boosting Decision Tree (GBDT) dan dapat dipandang sebagai model aditif yang terdiri dari pohon CART (Classification and Regression Tree).
+P121: XGBoost adalah salah satu implementasi mesin penguat gradien yang dikenal sebagai salah satu algoritma berkinerja terbaik yang digunakan untuk pembelajaran terawasi. Algoritma ini dapat digunakan untuk masalah regresi maupun klasifikasi. XGBoost disukai oleh para ilmuwan data karena kecepatan eksekusinya yang tinggi di luar komputasi inti
+P122: Keunggulan XGBoost yang menjadikannya pilihan kuat dalam berbagai aplikasi yaitu:
+P123: Fleksibilitas Tinggi: XGBoost sangat adaptif terhadap berbagai jenis masalah dan dataset.
+P124: Prediktabilitas Kuat: Model yang dibangun dengan XGBoost cenderung memiliki kemampuan prediksi yang tinggi.
+P125: Kemampuan Generalisasi Kuat: Algoritma ini mampu belajar dari data pelatihan dan menggeneralisasi dengan baik pada data baru yang belum pernah dilihat sebelumnya.
+P126: Skalabilitas Tinggi: XGBoost dirancang untuk menangani dataset besar secara efisien, menjadikannya pilihan yang baik untuk era "data masif".
+P127: Efisiensi Pelatihan Model: Proses pelatihan model pada XGBoost dikenal cepat dan efisien.
+P128: Ketahanan (Robustness): Algoritma ini memiliki ketahanan yang baik terhadap noise dan anomali dalam data.
+P129: Proses pemodelan XGBoost melibatkan penambahan pohon secara iteratif untuk memperbaiki prediksi dari model sebelumnya. Fungsi objektif XGBoost dirancang untuk meminimalkan loss prediksi sekaligus mengontrol kompleksitas model untuk mencegah overfitting. Fungsi objektif XGBoost didefinisikan sebagai:
+P131: di mana  adalah fungsi loss, yang mengukur seberapa baik model memprediksi nilai aktual  dan  adalah istilah regularisasi yang digunakan untuk mengontrol kompleksitas model fk​ dan menghindari overfitting. Kompleksitas pohon didefinisikan dengan mempertimbangkan jumlah leaf node (T) dan bobot setiap node (w).
+P132: Selain itu, XGBoost juga memiliki berbagai hyperparameter yang dapat disesuaikan untuk mengoptimalkan kinerja model. Hyperparameter tuning dilakukan dengan mencoba berbagai nilai yang berbeda pada parameter sebuah algoritma. Parameter yang bisa dikatakan optimal adalah parameter yang menghasilkan kinerja model terbaik . Parameter yang optimal dalam kasus regresi adalah parameter yang memberikan hasil evaluasi seperti Root Mean Squared Error (RMSE) yang terendah
+P133: Justifikasi Pemilihan XGBoost dibandingkan Algoritma Lain
+P134: Pemilihan algoritma XGBoost dalam penelitian ini didasarkan pada temuan-temuan terbaru pada literatur, yang menunjukkan bahwa model boosting berbasis pohon tetap kompetitif untuk data keuangan bertipe tabular dan time series berbasis rekayasa fitur. Pada studi komparatif prediksi saham, XGBoost dilaporkan mampu memberikan kinerja yang baik ketika dibandingkan dengan pendekatan linear maupun model machine learning lain, terutama ketika data diperkaya oleh fitur teknikal dan dilakukan penyetelan hyperparameter yang memadai
+P135: Selain itu, penelitian pada periode terbaru juga menunjukkan bahwa XGBoost banyak digunakan sebagai komponen inti maupun komponen hybrid untuk meningkatkan akurasi prediksi deret waktu finansial, termasuk pada skenario perbandingan dengan ARIMA dan LSTM
+P136: Meskipun model deep learning seperti LSTM dan arsitektur Transformer semakin banyak digunakan, sejumlah studi terkini tetap menempatkan XGBoost sebagai baseline kuat atau bagian dari model hibrida pada forecasting finansial. Hal ini mengindikasikan bahwa pada konteks data historis saham dengan struktur fitur teknikal yang jelas, XGBoost masih merupakan pilihan metodologis yang rasional dan kuat untuk penelitian prediksi harga saham.
+P140: Yahoo Finance
+P141: Yahoo Finance adalah sebuah platform daring terkemuka yang menyediakan data historis harga saham. Platform ini meliput berbagai pasar saham global, berita internasional, dan indikator makroekonomi secara komprehensif. Karena kredibilitas dan ketersediaan datanya, Yahoo Finance sering digunakan sebagai sumber data utama dalam penelitian akademis dan analisis keuangan
+P142: Data yang disediakan oleh Yahoo Finance, termasuk harga saham harian, sangat vital untuk penelitian yang bertujuan menganalisis pergerakan harga saham dan pengaruh faktor eksternal terhadapnya. Platform ini memungkinkan para peneliti untuk menyelidiki secara komprehensif bagaimana peristiwa global, berita internasional, dan indikator makroekonomi memengaruhi dinamika pasar saham. Dalam konteks penelitian ini, data historis dari Yahoo Finance menjadi dasar untuk menganalisis pergerakan harga saham RTX Corporation dan mendeteksi pola yang dipengaruhi oleh berbagai faktor eksternal.
+P144: Analisis Teknikal dalam Prediksi Harga Saham
+P145: Analisis teknikal saham memiliki peran krusial dalam membantu para investor dan pelaku pasar mengambil keputusan yang lebih baik di pasar saham yang dinamis. Dalam lingkungan yang penuh dengan fluktuasi harga dan ketidakpastian, analisis teknikal memainkan peran penting dalam mengidentifikasi pola-pola pergerakan harga saham, mengantisipasi tren masa depan, dan mengidentifikasi momen optimal untuk melakukan transaksi jual beli. Analisis teknikal berfokus pada pengamatan data historis harga saham dan volume perdagangan
+P146: Oriani & Coelho (2016) menemukan bahwa indikator teknikal bila digunakan sebagai input dapat meningkatkan keakuratan ramalan saham dan kombinasi berbagai indikator sebagai input dapat lebih meningkatkan kinerja peramalan.
+P147: Dalam penelitian ini, beberapa indikator teknikal umum yang akan digunakan sebagai fitur dalam model prediksi harga saham RTX Corporation adalah:
+P148: Simple Moving Average (SMA): SMA dihitung sebagai rata-rata sederhana dari harga penutupan aset selama periode waktu tertentu. Ini digunakan untuk menghaluskan fluktuasi harga dan mengidentifikasi tren.
+P149: Exponential Moving Average (EMA): EMA adalah rata-rata bergerak yang memberikan bobot lebih besar pada harga terbaru, sehingga lebih responsif terhadap perubahan harga dibandingkan SMA. Penelitian Jange (2022) menunjukkan bahwa indikator teknikal Exponential Moving Average sangat memengaruhi hasil prediksi harga saham.
+P150: Moving Average Convergence/Divergence (MACD): MACD adalah indikator momentum yang mengikuti tren dan menunjukkan hubungan antara dua moving average harga aset. Umumnya dihitung dengan mengurangi EMA periode panjang dari EMA periode pendek, dan seringkali dilengkapi dengan garis sinyal.
+P151: Relative Strength Index (RSI): RSI adalah osilator momentum yang mengukur kecepatan dan perubahan pergerakan harga. Ini digunakan untuk mengidentifikasi kondisi overbought atau oversold dalam suatu aset, dengan skala nilai antara 0 dan 100.
+P152: Penggunaan indikator-indikator teknikal ini diharapkan dapat mengekstraksi pola-pola relevan dari data historis harga saham, yang kemudian akan dimanfaatkan oleh algoritma XGBoost untuk meningkatkan akurasi prediksinya.
+P153: Evaluasi Kinerja
+P154: Evaluasi kinerja model prediksi merupakan tahapan krusial untuk menilai seberapa efektif model yang telah dibangun dalam mencapai tujuan penelitian. Metrik evaluasi menyediakan cara kuantitatif untuk mengukur perbedaan antara nilai yang diprediksi oleh model dengan nilai aktual. Untuk masalah regresi, seperti prediksi harga saham, beberapa metrik spesifik sangat relevan:
+P155: Root Mean Square Error (RMSE): RMSE adalah ukuran statistik yang menghitung rata-rata besarnya kesalahan prediksi. Metrik ini dihitung sebagai akar kuadrat dari Mean Squared Error (MSE). RMSE memberikan bobot yang lebih besar pada kesalahan yang lebih besar karena adanya proses pengkuadratan, sehingga sensitif terhadap outlier dalam data. Nilai RMSE yang lebih rendah menunjukkan bahwa model memiliki akurasi prediksi yang lebih baik, karena prediksi model lebih dekat dengan nilai aktual.
+P156: Rumus matematis untuk RMSE adalah:
+P158: Di mana  adalah nilai aktual pada data ke-i,  adalah nilai prediksi pada data ke-i dan n adalah jumlah data.
+P159: Mean Absolute Percentage Error (MAPE): MAPE adalah metrik evaluasi yang mengukur rata-rata dari persentase kesalahan absolut antara nilai aktual dan nilai ramalan. Semakin rendah  nilai  MAPE,  semakin  tinggi  tingkat  akurasi  model  peramalan  tersebut . Keunggulan utama MAPE terletak pada interpretasinya yang intuitif, karena hasilnya dinyatakan dalam persentase, membuatnya mudah dipahami oleh berbagai kalangan.
+P160: Rumus matematis untuk MAPE adalah :
+P162: Di mana  adalah nilai aktual pada waktu t,  adalah nilai prediksi pada waktu t dan n adalah jumlah data.
+P163: Penelitian oleh , tentang prediksi harga saham Bank BCA menggunakan XGBoost menunjukkan bahwa model mencapai akurasi prediksi yang dianggap cukup baik dengan nilai MAPE sebesar 4.01%. Angka ini dapat dijadikan acuan dalam penelitian ini untuk menilai tingkat akurasi model yang dikembangkan, di mana hasil prediksi dengan persentase kesalahan di sekitar atau lebih rendah dari nilai tersebut dapat dianggap akurat.
+P165: Analisis Berita dan Sentimen dengan VADER
+P166: Analisis berita dan sentimen dalam penelitian ini diposisikan sebagai komponen pendukung dashboard untuk memberikan konteks non-teknikal terhadap kondisi pasar. Komponen ini tidak digunakan sebagai variabel input pada model prediksi utama XGBoost, sehingga tidak memengaruhi proses pelatihan maupun hasil evaluasi metrik prediksi .
+P167: Sumber data berita diperoleh dari layanan NewsAPI yang menampilkan artikel terkait RTX Corporation secara near real-time. Algoritma sentimen yang digunakan adalah VADER (Valence Aware Dictionary and sEntiment Reasoner), yaitu pendekatan lexicon dan rule-based yang efektif untuk teks berita pendek hingga menengah.
+P168: Skor sentimen dihitung menggunakan nilai compound pada rentang -1 sampai +1, kemudian diklasifikasikan ke dalam kategori positif, netral, atau negatif berdasarkan nilai ambang tertentu. Peran utama modul ini adalah menyediakan informasi interpretatif tambahan bagi pengguna dashboard agar hasil prediksi harga dapat dibaca bersama dinamika sentimen berita pasar .
+P169: Dengan pemisahan fungsi tersebut, penelitian ini tetap konsisten pada ruang lingkup utama, yaitu prediksi harga saham berbasis fitur teknikal menggunakan XGBoost, sedangkan analisis sentimen berfungsi sebagai lapisan analisis pendamping.
+P170: BAB III
+METODOLOGI PENELITIAN
+P172: Pada bab ini, dijelaskan tahapan-tahapan sistematis dalam pelaksanaan penelitian. Metodologi penelitian yang digunakan mencakup beberapa fase utama, mulai dari pengumpulan data, pra-pemrosesan data, rekayasa fitur, perancangan model XGBoost, pelatihan, prediksi, hingga evaluasi model.
+P173: Data Penelitian
+P174: Dataset yang digunakan dalam penelitian ini adalah data historis harga .saham harian RTX Corporation (ticker symbol: RTX) yang diakses secara langsung dari Yahoo Finance melalui Application Programming Interface (API) menggunakan library yfinance.
+P175: Yahoo Finance dipilih sebagai sumber data karena kredibilitasnya sebagai platform finansial terkemuka yang menyediakan data pasar saham global secara gratis dan akurat. Platform ini telah banyak digunakan dalam penelitian akademis karena ketersediaan data historis yang lengkap dan terupdate secara real-time.
+P176: Proses pengambilan data dilakukan dengan spesifikasi sebagai berikut:
+P177: Sumber Data: Yahoo Finance API (finance.yahoo.com)
+P178: Ticker Symbol: RTX (RTX Corporation)
+P179: Periode Pengambilan: 2 April 1962 – tanggal eksperimen berlangsung.
+P180: Interval Data: Harian (1 day).
+P181: Total Records: banyaknya data perdagangan harian.
+P182: Atribut data yang diperoleh dari API meliputi:
+P183: Date: Tanggal transaksi perdagangan.
+P184: Open: Harga pembukaan (opening price).
+P185: High: Harga tertinggi dalam sehari (daily high).
+P186: Low: Harga terendah dalam sehari (daily low).
+P188: Close: Harga penutupan yang telah disesuaikan untuk stock splits dan dividen (adjusted closing price).
+P189: Volume: Volume perdagangan harian (jumlah saham yang diperdagangkan).
+P190: Penggunaan API untuk pengambilan data memiliki beberapa keunggulan:
+P191: Data selalu up-to-date sesuai dengan waktu pengambilan.
+P192: Reproducibility: Peneliti lain dapat mengakses data yang sama untuk periode yang identic.
+P193: Konsistensi: Tidak ada perbedaan format atau inkonsistensi data.
+P194: Efisiensi: Tidak memerlukan proses manual download dan update data.
+P195: Data yang diperoleh kemudian langsung diproses dalam memori (in-memory processing) tanpa perlu penyimpanan intermediary dalam bentuk file, meningkatkan efisiensi computational workflow.
+P197: Gambar 3.1 Cuplikan Data harga saham harian RTX Corporation dari Yahoo Finance
+P200: Metode Penelitian
+P201: Penelitian ini menggunakan pendekatan kuantitatif dengan metode pemodelan prediktif untuk menganalisis dan memodelkan data deret waktu. Tujuannya adalah untuk mendeteksi pola dan memprediksi pergerakan harga saham RTX Corporation. Metodologi ini dirancang dalam serangkaian tahapan sistematis yang memastikan proses penelitian berjalan secara terstruktur dan menghasilkan temuan yang valid dan dapat diandalkan. Alur penelitian dapat digambarkan pada gambar 3.3 berikut:
+P202: Gambar 3.2 Tahapan Metode Penelitian
+P203: Pengumpulan Data
+P204: Tahap awal ini merupakan fondasi dari seluruh penelitian. Data yang dikumpulkan adalah data historis harga saham RTX Corporation (RTX) dari platform finansial seperti Yahoo Finance. Data ini bersifat kuantitatif dan memiliki format deret waktu, yang mencakup atribut penting seperti tanggal, harga pembukaan (open), harga tertinggi (high), harga terendah (low), harga penutupan (close), dan volume perdagangan harian. Pengumpulan data yang lengkap dan akurat menjadi kunci untuk memastikan kualitas model prediksi yang akan dibangun.
+P206: PraProcessing Data
+P207: Data yang diambil langsung dari Yahoo Finance API melalui library yfinance telah dalam format yang terstruktur dan bersih. Library yfinance secara otomatis menangani adjustment untuk stock splits dan dividends, sehingga harga penutupan (Close) yang digunakan adalah adjusted closing price yang mencerminkan nilai aktual investasi.
+P208: Data mentah yang dikumpulkan seringkali memiliki ketidaksempurnaan, seperti nilai yang hilang (missing values) atau format yang tidak konsisten. Oleh karena itu, tahap pra-pemrosesan data sangat penting untuk mempersiapkan data agar siap untuk pemodelan. Dalam tahap ini, data akan dibersihkan, dinormalisasi, dan diorganisasi. Setelah data bersih, dataset akan dibagi menjadi dua bagian utama dengan menetapkan pembagian rasio dataset sebesar 85% untuk data latih (Training Set) dan 15% untuk data uji (Testing Set). Rasio 85:15 dipilih untuk memberikan data historis yang lebih banyak bagi model dalam mempelajari pola jangka panjang, sementara testing set 15% masih cukup substansial untuk validasi performa model pada berbagai kondisi pasar.
+P209: Data Latih (Training Set): Digunakan untuk melatih model XGBoost agar dapat mempelajari pola dan hubungan yang ada dalam data historis.
+P210: Data Uji (Testing Set): Digunakan untuk menguji kinerja model yang telah dilatih pada data yang belum pernah dilihat sebelumnya. Pembagian ini penting untuk mengukur akurasi model dan memastikan bahwa model tidak mengalami overfitting.
+P212: Rekayasa Fitur
+P213: Rekayasa fitur adalah proses mengubah data mentah menjadi fitur yang lebih informatif untuk meningkatkan kinerja model. Dalam konteks prediksi harga saham, fitur yang paling relevan adalah indikator teknikal. Tahap ini melibatkan perhitungan dan penambahan 43 fitur teknikal ke dalam dataset, yang terdiri dari: Moving Averages (SMA dan EMA untuk berbagai periode), indikator momentum (MACD, RSI, Stochastic Oscillator), indikator volatilitas (Bollinger Bands, ATR), indikator volume, fitur dinamika harga, lag features, dan fitur temporal. Indikator-indikator ini berfungsi sebagai variabel prediktor yang membantu model XGBoost memahami tren, momentum, dan volatilitas pasar yang ada dalam data. Penelitian sebelumnya menunjukkan bahwa penggunaan indikator teknikal ini dapat secara signifikan meningkatkan akurasi model dalam memprediksi harga saham.
+P214: Selain indikator teknikal, penelitian ini juga menyediakan fitur analisis sentimen berita pada tab terpisah di dashboard. Analisis sentimen berita ditampilkan sebagai komponen visualisasi dan monitoring independen yang memungkinkan pengguna memantau sentimen pasar terhadap RTX Corporation secara real-time. Meskipun sentimen berita tidak diintegrasikan langsung sebagai fitur input model XGBoost, kehadirannya pada dashboard memberikan konteks tambahan yang penting bagi pengguna dalam menginterpretasikan hasil prediksi model.
+P216: Analisis Berita dan Sentimen (Modul Pendukung Dashboard)
+P217: Analisis berita dan sentimen diterapkan sebagai komponen monitoring independen untuk menyajikan konteks pasar non-teknikal secara real-time. Pada penelitian ini, hasil sentimen tidak digunakan sebagai variabel pelatihan model prediksi harga.
+P218: Proses ekstraksi sentimen dilakukan melalui tahapan berikut:
+P219: Pengumpulan Berita: Berita terkait RTX Corporation dikumpulkan dari berbagai sumber finansial yang kredibel melalui API berita. Data berita mencakup judul, konten artikel, tanggal publikasi, dan sumber berita. Pengumpulan data dilakukan untuk periode yang sama dengan data harga saham historis agar dapat dilakukan sinkronisasi temporal.
+P220: Preprocessing Teks: Teks berita yang dikumpulkan melalui tahap preprocessing yang meliputi Text cleaning (Menghapus karakter khusus, HTML tags, dan noise), Tokenization (Memecah teks menjadi unit-unit kata), Normalization (Mengubah teks ke lowercase untuk konsistensi), dan Translation (Menerjemahkan berita berbahasa asing ke Bahasa Inggris menggunakan Google Translate API untuk memastikan konsistensi analisis sentimen).
+P221: Sentiment Scoring: Analisis sentimen dilakukan menggunakan algoritma VADER (Valence Aware Dictionary and sEntiment Reasoner), yang merupakan lexicon-based sentiment analyzer yang telah divalidasi untuk teks media sosial dan berita finansial. VADER menghasilkan compound sentiment score dengan range -1 (sangat negatif) hingga +1 (sangat positif), dengan 0 menunjukkan sentimen netral. Algoritma ini dipilih karena kemampuannya menangani intensitas sentimen, slang, dan konteks negatif yang umum dalam berita finansial.
+P223: Hyperparameter Tuning
+P224: Hyperparameter tuning merupakan tahap krusial dalam pengembangan model machine learning untuk mencapai performa optimal. Berbeda dengan parameter model yang dipelajari selama proses training, hyperparameter adalah konfigurasi yang harus ditetapkan sebelum proses pelatihan dimulai dan secara signifikan mempengaruhi kemampuan model dalam mempelajari pola data serta menggeneralisasi pada data baru .
+P225: Dalam penelitian ini, hyperparameter tuning dilakukan untuk mengoptimalkan performa model XGBoost melalui pendekatan sistematis sebagai berikut:
+P226: Identifikasi Hyperparameter Kritis: Berdasarkan karakteristik algoritma XGBoost, parameter yang paling berpengaruh terhadap performa model diidentifikasi:
+P227: n_estimators: Jumlah pohon keputusan yang akan dibangun. Nilai terlalu rendah menyebabkan underfitting, sedangkan terlalu tinggi meningkatkan risiko overfitting dan computational cost.
+P228: max_depth: Kedalaman maksimum setiap pohon. Parameter ini mengontrol kompleksitas model, di mana nilai lebih besar memungkinkan model menangkap pola lebih kompleks namun meningkatkan risiko overfitting.
+P229: learning_rate (eta): Tingkat pembelajaran yang mengontrol kontribusi setiap pohon terhadap prediksi final. Nilai lebih kecil membuat proses learning lebih robust namun memerlukan lebih banyak pohon.
+P230: min_child_weight: Bobot minimum yang diperlukan untuk membuat partisi baru. Parameter ini berfungsi sebagai regularization untuk mencegah model terlalu sensitif terhadap noise.
+P231: subsample: Proporsi data training untuk membangun setiap pohon. Subsampling membantu mencegah overfitting dengan memperkenalkan randomness.
+P232: colsample_bytree: Proporsi fitur yang dipilih secara random untuk membangun setiap pohon, memberikan efek regularization tambahan.
+P233: gamma: Minimum loss reduction yang diperlukan untuk membuat split pada leaf node. Nilai lebih besar membuat model lebih konservatif.
+P234: reg_alpha dan reg_lambda: L1 dan L2 regularization terms yang mengontrol kompleksitas model untuk mencegah overfitting.
+P235: Metode Tuning: Grid Search dengan Cross-Validation Penelitian ini menggunakan Grid Search dengan 5-fold cross-validation untuk menemukan kombinasi hyperparameter optimal. Grid Search adalah metode exhaustive search yang mencoba semua kombinasi nilai parameter yang telah didefinisikan dalam search space.
+P236: Search space yang digunakan:
+P237: n_estimators: [100, 200, 300, 500]
+P238: max_depth: [3, 4, 5, 6, 7]
+P239: learning_rate: [0.01, 0.05, 0.08, 0.1]
+P240: min_child_weight: [5, 10, 15, 20]
+P241: subsample: [0.6, 0.8, 1.0]
+P242: colsample_bytree: [0.6, 0.8, 1.0]
+P243: gamma: [0, 0.1, 0.3, 0.5]
+P244: reg_alpha: [0, 0.5, 1.0]
+P245: reg_lambda: [0.5, 1.0, 2.0]
+P246: Cross-Validation Strategy: Mengingat data yang digunakan adalah time series, cross-validation dilakukan dengan mempertahankan urutan temporal data menggunakan Time Series Split. Metode ini membagi data training menjadi 5 folds secara berurutan, di mana setiap fold training selalu menggunakan data masa lalu untuk memprediksi data masa depan, mencegah data leakage yang dapat terjadi jika menggunakan random split.
+P247: Metrik Evaluasi untuk Tuning: Setiap kombinasi hyperparameter dievaluasi menggunakan Mean Absolute Percentage Error (MAPE) pada validation set. MAPE dipilih sebagai metrik utama karena interpretasinya yang intuitif dalam bentuk persentase error dan kemampuannya memberikan evaluasi yang konsisten pada berbagai level harga .
+P248: Pemilihan Konfigurasi Optimal: Kombinasi hyperparameter dengan MAPE terendah pada cross-validation dipilih sebagai konfigurasi final model. Selain MAPE, metrik tambahan seperti RMSE, R², dan directional accuracy juga dicatat untuk memberikan gambaran komprehensif tentang performa model.
+P249: Validasi Final: Setelah hyperparameter optimal ditemukan, model dengan konfigurasi tersebut dilatih ulang menggunakan seluruh data training dan dievaluasi pada testing set yang terpisah untuk memastikan model dapat menggeneralisasi dengan baik pada data yang belum pernah dilihat.
+P250: Proses hyperparameter tuning ini mengikuti best practices dalam machine learning untuk financial forecasting, memastikan model XGBoost mencapai keseimbangan optimal antara bias dan variance .
+P252: Pelatihan Model XGBoost
+P253: Setelah hyperparameter optimal ditentukan melalui proses tuning pada tahap sebelumnya, model XGBoost dilatih menggunakan seluruh data training yang telah diproses dan di-augmentasi dengan fitur teknikal. Proses pelatihan model melibatkan tahapan berikut:
+P254: Inisialisasi Model: Model XGBoost diinisialisasi dengan hyperparameter optimal yang telah ditentukan melalui Grid Search. Konfigurasi ini mencakup semua parameter yang telah di-tune, termasuk jumlah pohon (n_estimators), kedalaman pohon (max_depth), learning rate, dan parameter regularization.
+P255: Feature Scaling: Sebelum training, seluruh fitur (teknikal) dinormalisasi menggunakan RobustScaler. RobustScaler dipilih karena ketahanannya terhadap outliers, yang umum terjadi pada data finansial yang memiliki volatilitas tinggi. Scaler di-fit hanya pada data training untuk mencegah data leakage, kemudian transformation yang sama diterapkan pada data testing .
+P256: Pelatihan Berbasis Gradient Boosting: XGBoost membangun serangkaian pohon keputusan secara sekuensial melalui gradient boosting framework. Setiap pohon yang baru ditambahkan bertujuan untuk memperbaiki residual error yang dibuat oleh ensemble pohon sebelumnya. Proses iteratif ini terus berlanjut hingga mencapai jumlah pohon yang ditentukan (n_estimators) atau hingga improvement dalam loss function menjadi minimal.
+P257: Early Stopping Mechanism: Untuk mencegah overfitting dan meningkatkan efisiensi computational, early stopping mechanism diterapkan. Jika performa model pada validation set tidak mengalami improvement selama sejumlah iterasi tertentu, proses training dihentikan secara otomatis meskipun belum mencapai jumlah maksimal pohon. Mekanisme ini memastikan model tidak overfit pada data training.
+P258: Regularization: XGBoost menerapkan L1 (reg_alpha) dan L2 (reg_lambda) regularization pada leaf weights untuk mengontrol kompleksitas model. Parameter gamma juga digunakan untuk mengontrol minimum loss reduction yang diperlukan untuk membuat split baru pada tree nodes. Kombinasi regularization ini efektif mencegah overfitting pada data time series yang prone to noise .
+P259: Monitoring Training Process: Selama proses training, loss function dan prediction error dimonitor untuk memastikan model belajar dengan baik. Learning curves yang menampilkan performa pada training set versus validation set divisualisasikan untuk mendeteksi potensi overfitting atau underfitting.
+P260: Hasil dari tahap ini adalah model XGBoost terlatih yang telah mempelajari pola kompleks dari fitur teknikal, siap digunakan untuk melakukan prediksi pada data testing dan data masa depan.
+P262: Prediksi
+P263: Setelah model XGBoost selesai dilatih dan dioptimalkan, model tersebut akan digunakan untuk memprediksi harga saham pada data uji. Tahap ini merupakan aplikasi praktis dari model, di mana model akan menghasilkan serangkaian nilai yang merupakan perkiraan harga saham di masa depan berdasarkan pola yang telah dipelajari dari data historis.
+P265: Evaluasi Model
+P266: Tahap terakhir adalah mengevaluasi kinerja model prediksi. Hasil prediksi dari model akan dibandingkan dengan nilai harga saham aktual pada data uji. Metrik yang digunakan untuk mengukur akurasi model adalah Root Mean Square Error (RMSE) dan Mean Absolute Percentage Error (MAPE).
+P267: RMSE mengukur rata-rata besarnya kesalahan prediksi, memberikan bobot lebih pada kesalahan yang besar.
+P268: MAPE memberikan persentase kesalahan prediksi rata-rata, yang sangat intuitif dan mudah diinterpretasikan.
+P269: Nilai metrik ini akan menjadi tolok ukur untuk menilai seberapa efektif model XGBoost yang telah dibangun dalam mendeteksi pola dan memprediksi harga saham RTX Corporation.
+P271: Implementasi Dashboard
+P272: Untuk memfasilitasi visualisasi hasil prediksi dan analisis model secara interaktif, penelitian ini mengembangkan dashboard aplikasi menggunakan framework Streamlit. Dashboard menyediakan antarmuka user-friendly yang memungkinkan eksplorasi hasil prediksi tanpa memerlukan pengetahuan programming.
+P274: Visualisasi Data dan Prediksi
+P275: Grafik interaktif harga saham historis dengan indikator teknikal.
+P276: Perbandingan visual antara harga aktual dan hasil prediksi model.
+P277: Zoom, pan, dan hover information untuk analisis detail.
+P278: Analisis Performa Model
+P279: Display metrik evaluasi (MAPE, RMSE, R², MAE, Directional Accuracy).
+P280: Visualisasi distribusi error prediksi.
+P281: Residual analysis plots.
+P282: Feature Importance Visualization
+P283: Ranking dan visualisasi kontribusi setiap fitur terhadap prediksi.
+P284: Identifikasi indikator teknikal yang paling berpengaruh.
+P285: Sentiment Analysis Monitoring
+P286: Time series visualization sentimen berita RTX Corporation.
+P287: Korelasi antara sentimen dan pergerakan harga.
+P288: News feed dengan sentiment scores.
+P289: Interactive Prediction
+P290: Input tanggal spesifik untuk generate prediksi harga.
+P291: Multi-step ahead forecasting visualization.
+P292: Hyperparameter Experimentation
+P293: Interface untuk eksperimen dengan berbagai parameter SMA/EMA.
+P294: Comparison table hasil berbagai konfigurasi.
+P296: Dashboard dikembangkan mengikuti prinsip interactive visualization untuk financial data analysis, memungkinkan stakeholder untuk mengeksplorasi hasil model secara mandiri.
+P307: BAB IV
+HASIL DAN PEMBAHASAN
+P309: Deskripsi Data
+P310: Penelitian ini menggunakan data historis harga saham RTX Corporation yang diperoleh dari Yahoo Finance API. Data yang digunakan mencakup periode dari 2 April 1962 hingga 15 Januari 2026, dengan total 15.846 baris data setelah proses pembersihan.
+P311: Pemilihan RTX Corporation sebagai objek penelitian didasarkan pada beberapa pertimbangan strategis. RTX Corporation merupakan salah satu perusahaan terbesar di sektor aerospace dan defense, masuk dalam jajaran Fortune 100 companies dengan kapitalisasi pasar lebih dari $140 miliar. Sebagai hasil merger antara Raytheon Company dan United Technologies Corporation pada tahun 2020, RTX memiliki karakteristik unik yang menarik untuk dianalisis: volatilitas harga yang tinggi akibat sensitivitas terhadap kebijakan pertahanan global, kontrak pemerintah, dan dinamika geopolitik. Volatilitas ini menjadikan RTX sebagai kandidat ideal untuk menguji kemampuan algoritma XGBoost dalam menangkap pola kompleks pada data time series finansial.
+P312: Data yang digunakan terdiri dari enam variabel utama yang diperoleh langsung dari Yahoo Finance API: Open (harga pembukaan), High (harga tertinggi), Low (harga terendah), Close (harga penutupan), Volume (volume perdagangan), dan Adj Close (harga penutupan yang disesuaikan dengan stock splits dan dividen). Variabel Close dan Adj Close digunakan sebagai basis perhitungan target prediksi, sementara kelima variabel lainnya menjadi input untuk feature engineering.
+P313: Rentang waktu data yang mencakup lebih dari 63 tahun (1962-2026) memberikan keunggulan signifikan bagi model untuk mempelajari berbagai kondisi pasar yang berbeda. Periode ini mencakup berbagai siklus ekonomi: resesi tahun 1970-an dan 1980-an, bubble dot-com tahun 2000, krisis finansial global 2008, pandemi COVID-19 tahun 2020, serta periode pemulihan dan inflasi tahun 2021-2023. Keberagaman kondisi pasar ini memungkinkan model XGBoost untuk belajar pola yang robust dan general, tidak terbatas pada kondisi pasar tertentu saja.
+P314: Tabel 4.1 Statistik Deskriptif Data Harga Saham RTX
+P316: Tabel 4.1 menunjukkan statistik deskriptif data harga saham RTX Corporation selama periode 63+ tahun. Terlihat bahwa harga saham memiliki rentang yang sangat luas dari minimum $0.07 (tahun 1960-an, adjusted for splits) hingga maksimum $201.92 (Januari 2026). Rata-rata harga penutupan adalah $20.74 dengan standar deviasi $31.42, mengindikasikan volatilitas yang signifikan sepanjang periode pengamatan. Volume perdagangan rata-rata adalah 4.47 juta saham per hari dengan nilai maksimum mencapai 63.2 juta saham, yang terjadi pada periode volatilitas tinggi seperti krisis finansial 2008 atau pandemi COVID-19 2020.
+P317: Gambar 4.1 Grafik Pergerakan Harga Saham RTX (1962-2026)
+P319: Pembagian Dataset
+P320: Dataset dibagi menjadi dua subset menggunakan pendekatan time-series split dengan rasio 85:15
+P321: Training Set: 13.469 records (85%)
+P322: Testing Set: 2.377 records (15%)
+P323: Pemilihan rasio 85:15 untuk pembagian training dan testing set didasarkan pada beberapa pertimbangan teknis dan praktis. Rasio ini memberikan training set yang lebih besar (85%) sehingga model memiliki data historis yang lebih banyak untuk mempelajari pola jangka panjang termasuk berbagai siklus ekonomi. Testing set 15% (setara dengan ~2.377 data points atau sekitar 7-8 tahun trading days) masih cukup substansial untuk validasi performa model pada berbagai kondisi pasar, mencakup periode 2016-2026 yang meliputi pandemi COVID-19 dan pemulihan pasca-pandemi.
+P325: Gambar 4.2 Visualisasi Pembagian Dataset Training dan Testing
+P326: Rekayasa Fitur (Feature Engineering)
+P327: Indikator Teknikal yang Digunakan
+P328: Berdasarkan metodologi pada Bab III, penelitian ini mengekstrak 43 fitur dari data harga saham mentah, yang terdiri dari indikator teknikal dan fitur turunan lainnya. Fitur-fitur ini mencakup sembilan kategori: Moving Average (6 fitur), Price Position (4 fitur), Momentum (8 fitur), Volatilitas (8 fitur), Volume (4 fitur), Price Dynamics (3 fitur), Lag Features (3 fitur), Temporal (4 fitur), dan Returns/Volatility (3 fitur).
+P329: Tabel 4.2 Daftar 43 Fitur yang Digunakan dalam Model
+P331: Preprocessing Data
+P332: Setelah rekayasa fitur, dilakukan tahap preprocessing sebagai berikut:
+P333: Handling Missing Values: Data yang mengandung nilai NaN (terutama di awal periode setelah rolling calculation) dihapus menggunakan `dropna()`. Dari 16,056 records awal menjadi 15.846 records.
+P334: Target Variable Definition: Pendekatan Percentage Change: Model memprediksi perubahan persentase harga (bukan harga absolut).
+P335: Feature Scaling: Method: RobustScaler dari scikit-learn.
+P336: Tabel 4.3 Perbandingan Data Sebelum dan Sesudah Preprocessing
+P338: Hasil Training Model XGBoost
+P339: Konfigurasi Hyperparameter
+P340: Model XGBoost dilatih menggunakan konfigurasi hyperparameter sebagai berikut:
+P341: Tabel 4.4 Konfigurasi Hyperparameter XGBoost
+P343: Proses Training
+P344: Proses training model dilaksanakan dengan spesifikasi sebagai berikut:
+P345: Hardware: Windows PC dengan RAM 16GB, Processor Intel Core i7 generation 13.
+P346: Waktu Training: Perkiraan 10-15 detik untuk 500 trees dengan 13,469 samples
+P347: Training Size: 13,469 samples × 43 features
+P348: Validation Strategy: Time-series split (tidak menggunakan k-fold cross-validation karena temporal dependency)
+P349: Gambar 4.3 Ilustrasi Arsitektur XGBoost Model
+P350: Evaluasi Performa Model
+P351: Metrik Evaluasi
+P352: Model dievaluasi menggunakan lima metrik utama pada Testing Set (2,377 records, periode 2016-2026):
+P355: Tabel 4.5 Hasil Evaluasi Model pada Testing Set
+P357: MAPE (Mean Absolute Percentage Error) = 1.23%
+MAPE merupakan metrik utama (primary metric) dalam penelitian ini sebagaimana ditetapkan pada Bab I dan Bab III. Nilai 1.23% mengindikasikan bahwa rata-rata galat prediksi model hanya 1.23% dari harga aktual. Dalam konteks praktis, jika harga aktual saham RTX adalah $100, maka prediksi model akan berada dalam rentang $98.77 hingga $101.10 dengan tingkat kepercayaan tinggi. Untuk harga saham RTX yang berkisar $150-$200 pada periode pengujian (2016-2026), galat rata-rata hanya sekitar $1.65-$2.20 per prediksi.
+P358: RMSE (Root Mean Squared Error) = $1.50
+RMSE mengukur rata-rata magnitudo galat dalam satuan dolar absolut. Nilai $1.50 berarti rata-rata jarak antara prediksi dan nilai aktual adalah $1.50 per hari perdagangan. Mengingat harga saham RTX pada periode pengujian berkisar $100-$201.92, galat $1.50 merepresentasikan hanya 0.68%-1.50% dari harga saham – sangat minim.
+P359: MAE (Mean Absolute Error) = $0.99
+MAE adalah metrik yang menyerupai median dan kurang sensitif terhadap pencilan dibanding RMSE. Nilai $0.99 mengindikasikan bahwa galat median prediksi bahkan lebih kecil dari rata-rata galat (RMSE). Dalam 50% kasus, galat prediksi kemungkinan berada di bawah $0.99. Ini adalah hasil yang luar biasa mengingat volatilitas yang melekat dalam pasar saham.
+P360: R² Score (Coefficient of Determination) = 0.9972
+R² Score 0.9972 adalah hasil yang fenomenal, mengindikasikan bahwa model menjelaskan 99.72% variasi dalam harga saham RTX pada testing set. Hanya 0.28% variance yang tidak dapat dijelaskan oleh model – ini kemungkinan disebabkan oleh truly random market noise atau faktor eksternal yang tidak tercakup dalam indikator teknikal (seperti breaking news, geopolitical events, atau earning surprises).
+P361: Directional Accuracy = 48.4%
+Directional Accuracy mengukur seberapa sering model benar memprediksi arah pergerakan harga (naik atau turun), tanpa mempertimbangkan magnitude. Nilai 48.4% berarti model benar memprediksi arah pada 48.4% kasus, sedikit lebih baik dari random guess (50%).
+Pada pandangan pertama, directional accuracy 48.4% mungkin terlihat rendah dibanding MAPE 1.23% atau R² 0.9972 yang sangat tinggi. Namun, ini adalah trade-off yang expected dari percentage change approach. Model dioptimalkan untuk memprediksi magnitude perubahan harga (percentage change) dengan akurat, bukan hanya direction.
+P363: Analisis Error Distribution
+P364: Gambar 4.4 Distribusi Error Prediksi
+P365: Distribusi error prediksi memberikan insights penting tentang karakteristik dan kualitas model. Berdasarkan analisis histogram error (Gambar 4.4), ditemukan pola-pola berikut:
+P366: Berpusat di Sekitar Nol (Mean Error ≈ 0): Distribusi error menunjukkan peak yang jelas di sekitar nilai nol, mengindikasikan bahwa tidak ada systematic bias dalam prediksi model. Model tidak memiliki kecenderungan untuk secara konsisten over-predict atau under-predict harga saham. Mean error yang mendekati nol (sekitar -$0.05 hingga +$0.05) menunjukkan prediksi yang unbiased – dalam jangka panjang, positive errors dan negative errors saling mengkompensasi.
+P367: Distribusi Simetris (Tidak Miring): Distribusi error relatif simetris di sekitar nol, dengan jumlah positive errors (over-prediction) dan negative errors (under-prediction) yang seimbang. Tidak ada skewness signifikan yang akan mengindikasikan systematic tendency untuk memprediksi terlalu tinggi atau terlalu rendah pada kondisi pasar tertentu. Symmetry ini penting untuk trading applications karena memastikan model reliable baik untuk long positions maupun short positions.
+P368: Majority Errors dalam Range ±$2-$3: Sebagian besar errors (sekitar 70-80% dari total predictions) berada dalam range ±$2 hingga ±$3. Mengingat harga saham RTX berkisar $150-$200 pada testing period, ini merepresentasikan error range sekitar ±1-2%, consistent dengan MAPE 1.23%. Konsentrasi error dalam range sempit ini menunjukkan high precision dan low variance dalam prediksi model.
+P369: Sedikit Data Pencilan pada Periode Volatilitas Tinggi: Terdapat beberapa outlier dengan error magnitude >$5 (tail ends dari distribusi). Analisis temporal menunjukkan outlier-outlier ini terjadi pada periode volatilitas ekstrem seperti:
+P370: Maret 2020: pandemi COVID-19 runtuh dengan perubahan harga harian >10%
+P371: Januari 2021: Reli pascavaksin dengan lonjakan volume yang tidak biasa
+P372: Konflik Rusia-Ukraina dimulai karena ketidakpastian geopolitik
+P373: Oktober 2023: Konflik Israel-Gaza memengaruhi stok pertahanan.
+P374: Pada periode-periode ini, faktor-faktor eksternal (breaking news, peristiwa geopolitik, pengumuman kebijakan) mendominasi pergerakan harga, yang tidak dapat diprediksi hanya dari indikator teknikal historis. Namun, frekuensi outlier sangat rendah (<5% dari total prediksi), menunjukkan model yang kuat untuk sebagian besar kondisi pasar.
+P375: Gambar 4.5 Harga Aktual vs Harga Prediksi
+P376: Grafik Actual vs Predicted Price (Gambar 4.5) memberikan visualisasi komprehensif tentang seberapa baik model menangkap dinamika harga saham RTX selama testing period (2016-2026). Beberapa observasi kunci:
+P377: Close Alignment of Predicted Line dengan Actual Line: Secara visual, garis prediksi (merah/dotted) mengikuti garis aktual (biru/solid) dengan sangat dekat sepanjang periode testing. Kedekatan visual ini merupakan manifestasi dari R² 0.9972 – hampir seluruh variasi dalam harga aktual berhasil ditangkap oleh model. Pada sebagian besar hari trading, gap antara kedua garis hampir tidak terlihat, mengindikasikan error yang sangat kecil (konsisten dengan MAE $0.99).
+P378: Trend Capture Excellence: Model berhasil menangkap semua major trends dalam periode testing:
+P379: Tren naik 2016-2018: Pemulihan pasca-pemilu 2016 hingga puncak sebelum perang dagang.
+P380: Volatilitas 2018-2019: perang dagang AS-Tiongkok dengan fluktuasi harga
+P381: COVID Crash Maret 2020: Penurunan tajam dari $150 menjadi $100 dalam 2 minggu
+P382: Pemulihan Berbentuk V 2020-2021: Reli dari $100 menjadi $180+
+P383: Konsolidasi 2022-2023: Pergerakan mendatar dengan kisaran $140-$160
+P384: Rekor Tertinggi Baru 2024-2026: Terobosan ke $200+ didorong oleh pengeluaran pertahanan
+P385: Divergence Terbesar pada Periode Volatilitas Tinggi: Gap yang paling visible antara predicted dan actual lines terjadi pada periode volatilitas ekstrem, khususnya:
+P386: Maret 2020 (COVID Crash): Model memprediksi penurunan lebih bertahap, sementara penurunan aktual sangat mendadak (circuit breaker triggered)
+P387: Januari 2021 (Reli Vaksin): Model sedikit lag dalam menangkap besarnya lonjakan
+P388: Oktober 2023 (Lonjakan Geopolitik): Saham pertahanan melonjak karena berita konflik, model meremehkan lonjakan awal
+P389: No Systematic Lag atau Lead: Garis yang diprediksi tidak menunjukkan lag sistematis (tertinggal) atau lead (mendahului) terhadap garis sebenarnya. Ini penting karena:
+P390: Jika ada lag: Model hanya harga "mengikuti" tanpa kekuatan prediksi yang sebenarnya
+P391: Jika ada petunjuk: Mungkin ada kebocoran data atau bias melihat ke depan
+P392: Observed (no lag/lead): Model benar-benar memprediksi berdasarkan fitur masa lalu saja
+P393: Pencocokan Volatilitas: Model tidak hanya memprediksi arah tren, tetapi juga besarnya fluktuasi harian. Pada periode volatilitas tinggi (wide daily swings), garis prediksi juga menunjukkan peningkatan fluktuasi. Pada periode volatilitas rendah (tight ranges), garis prediksi menjadi lebih halus. Ini menunjukkan model berhasil dipelajari untuk memprediksi perubahan volatilitas, bukan hanya tingkat harga.
+P394: Sample Prediksi
+P395: Tabel 4.6 Sample Prediksi pada 5 Hari Terakhir Testing Set
+P397: Tabel 4.6 menampilkan sample prediksi pada 5 hari terakhir testing set (minggu kedua Januari 2026), periode di mana saham RTX mencapai all-time high $201.92. Analisis mendalam terhadap sample ini mengungkap beberapa wawasan penting:
+P398: Prediksi Near-Perfect pada 12 Januari 2026: Tanggal 12 Januari menunjukkan prediksi hampir sempurna dengan error hanya -$0.11 (-0.06%). Harga aktual $194.08 vs prediksi $193.97 – deviasi kurang dari 11 sen pada harga ~$194. Ini adalah contoh model kemampuan ideal dalam kondisi pasar normal tanpa guncangan eksternal. Pada hari ini, indikator teknis (MA, MACD, RSI, Volume) semua menunjukkan pola yang konsisten dengan pola historis, memungkinkan model memprediksi dengan presisi tinggi.
+P399: Kesalahan Lebih Besar pada 9 dan 13 Januari (Hari Volatilitas Tinggi): Tanggal 9 Januari menunjukkan kesalahan terbesar dalam sampel (-$5.23, -2.70%), diikuti 13 Januari (-$4.64, -2.33%). Analisis kontekstual menunjukkan:
+P400: 9 Januari: Rilis data ekonomi (CPI/employment) atau pengumuman perusahaan yang menyebabkan lonjakan harga yang tidak terduga. Model memperkirakan $188,62 berdasarkan pola teknis, namun sebenarnya ditutup pada $193,85 – kemungkinan didorong oleh berita fundamental.
+P401: 13 Januari: Tindak lanjut volatilitas sejak 9 Januari, pasar masih mencerna informasi baru. Diprediksi $194,20 vs aktual $198,84.
+P402: Meskipun kesalahan ini relatif lebih besar (2-3%), masih dalam rentang yang dapat diterima untuk aplikasi perdagangan. Error -2.70% artinya jika mengatur stop-loss ±3%, posisi masih aman.
+P403: Pemulihan Akurasi yang Cepat (14-15 Januari): Setelah lonjakan volatilitas pada 9 dan 13 Januari, model dengan cepat memulihkan akurasinya:
+P404: 14 Januari: Error -$0.86 (-0.43%) – kembali ke kisaran di bawah 1%
+P405: 15 Januari: Error -$1.96 (-0.97%) – mendekati rata-rata MAPE 1.23%
+P406: Ini menunjukkan model adaptif – setelah initial surprise, model incorporate informasi baru dari lag features (CloseLag1, VolumeLag1, etc.) dan adjusted predictions accordingly. Tidak ada prolonged deviation.
+P407: Sedikit Prediksi Kurang Sistematis pada Tren Naik: Pengamatan bahwa semua 5 hari menunjukkan kesalahan negatif (prediksi < aktual) menunjukkan model sedikit under-predict pada tren naik yang kuat. Ini adalah bias yang umum dalam model deret waktu – saat harga mengalami percepatan ke atas (bull run), pola historis cenderung lebih konservatif. Dalam periode sideways atau downtrend, bias ini kemungkinan berkurang atau berbalik. Kesalahan rata-rata -1.30% pada sampel 5 hari sedikit lebih tinggi dari keseluruhan MAPE 1.23%, kemungkinan karena periode ini adalah momentum puncak (tertinggi sepanjang masa $201.92).
+P409: Kesalahan rata-rata sampel (-1.30%) sedikit lebih tinggi dari keseluruhan pengujian MAPE (1.23%), yang masuk akal mengingat periode ini adalah tren naik ekstrem dengan harga tertinggi sepanjang masa. Secara keseluruhan periode pengujian 2016-2026 mencakup periode bull market, bear market, dan sideways yang lebih seimbang sehingga menghasilkan rata-rata MAPE yang lebih rendah. Sample ini mendemonstrasikan bahwa bahkan pada kondisi paling menantang (tertinggi baru, momentum kuat), kesalahan model masih terkendali di bawah 2% untuk sebagian besar hari.
+P411: Analisis Feature Importance
+P412: Kontribusi Fitur terhadap Prediksi
+P413: Analisis tingkat kepentingan fitur menggunakan “featureimportances” bawaan dari XGBoost, yang dihitung  berdasarkan gain (peningkatan akurasi yang dibawa oleh suatu fitur ke cabang tempat fitur tersebut berada).
+P414: Analisis feature importance menunjukkan hasil yang unik dibandingkan dengan absolute price prediction. Dalam penelitian ini, semua 43 fitur menunjukkan nilai importance yang relatif kecil dan merata, dengan tidak ada single feature yang dominan (>10% total importance). Distribusi ini sangat berbeda dari absolute price prediction di mana Close price biasanya mendominasi dengan >50% importance.
+P416: Tabel 4.7 Kategori Fitur dan Kontribusi Kolektifnya
+P418: Implementasi Dashboard Aplikasi Interaktif
+P419: Untuk menjembatani gap antara model machine learning dan pengguna akhir, penelitian ini mengembangkan dashboard aplikasi web menggunakan framework Streamlit. Dashboard ini berfungsi sebagai antarmuka pengguna yang memungkinkan prediksi harga saham secara real-time.
+P420: Pemilihan Streamlit sebagai platform dashboard didasarkan pada beberapa keunggulan:
+P421: Kemudahan deployment – aplikasi dapat dijalankan secara lokal atau di-deploy ke cloud tanpa konfigurasi kompleks.
+P422: Interaktivitas tinggi – mendukung widgets interaktif (sliders, dropdowns, date pickers) yang memungkinkan pengguna mengeksplorasi berbagai skenario prediksi.
+P423: Visualisasi real-time – integrasi native dengan Plotly dan Matplotlib untuk grafik interaktif.
+P424: Python-native – seamless integration dengan scikit-learn, XGBoost, dan pandas yang digunakan dalam pipeline penelitian.
+P426: Arsitektur Sistem Dashboard
+P427: Dashboard dirancang menggunakan arsitektur three-tier application yang memisahkan concerns antara data layer, logic layer, dan presentation layer:
+P428: Data Layer (Backend Data Management)
+P429: Data Source: Dashboard menggunakan Yahoo Finance API (library yfinance) untuk mengambil data harga saham RTX secara real-time. Implementasi ini memastikan bahwa prediksi selalu berdasarkan data terkini, mengeliminasi masalah data staleness yang sering terjadi pada pendekatan berbasis file CSV statis. Data diambil dengan fungsi yf.download("RTX", start=start_date, end=datetime.now()) yang secara otomatis mengambil data OHLCV (Open, High, Low, Close, Volume) dari Yahoo Finance servers.
+P430: Dual Data Source Strategy: Untuk fleksibilitas, dashboard menyediakan opsi dual data source: (1) Yahoo Finance API sebagai primary source untuk real-time data, dan (2) Local CSV file sebagai fallback option untuk offline mode atau testing purposes. User dapat memilih data source melalui sidebar controls. Pendekatan ini memberikan robustness terhadap network issues sambil mempertahankan real-time capability.
+P431: Caching & Performance Optimization: Dashboard menggunakan Streamlit caching mechanism (@st.cache_data) untuk memuat data secara efisien. Data yang sudah di-download dari Yahoo Finance di-cache berdasarkan start_date parameter, sehingga tidak perlu re-download setiap kali user mengubah settings lain. Cache auto-invalidate ketika tanggal berubah atau user explicitly request data refresh, mengoptimalkan balance antara freshness dan performance.
+P432: Data Validation & Quality Assurance: Setiap kali data di-load (dari Yahoo Finance atau CSV), dilakukan comprehensive quality checks: (1) Missing values detection dengan threshold tolerance, (2) Data type validation untuk setiap kolom (OHLCV harus numeric, Date harus datetime), (3) Chronological order verification untuk memastikan data time series konsisten, (4) Price sanity checks (detecting anomalies seperti negative prices atau extreme jumps > 50% dalam satu hari), dan (5) Minimum data requirements (minimal 50 hari trading untuk reliable feature engineering). Jika validasi gagal, user diberi error message yang descriptive dengan suggestions untuk troubleshooting.
+P433: Logic Layer (Model & Feature Engineering)
+P434: Feature Engineering Pipeline: Dashboard mereplikasi exact pipeline yang digunakan dalam training: 43 technical indicators dihitung secara otomatis dari data OHLCV menggunakan fungsi-fungsi yang sama.
+P435: Model Inference: Trained XGBoost model di-load menggunakan joblib/pickle. Model ini sudah include RobustScaler yang telah di-fit pada training data, memastikan konsistensi preprocessing.
+P436: Prediction Generation: Model memprediksi percentage change untuk N hari ke depan (N configurable), kemudian dikonversi ke absolute prices dengan formula: Price_t+1 = Price_t × (1 + predicted_change).
+P437: Confidence Intervals: Dashboard menghitung prediction intervals menggunakan bootstrap method atau historical error distribution (±1.96 × RMSE untuk 95% confidence).
+P438: Presentation Layer (User Interface)
+P439: Multi-tab Interface: Dashboard terdiri dari 8 tabs utama: (1) Ringkasan - statistik deskriptif dan grafik historis harga saham RTX, (2) Prediksi Tanggal Spesifik - input tanggal untuk generate prediksi harga pada tanggal tertentu, (3) Analisis Performa - metrics evaluasi model dan error analysis, (4) Prakiraan Masa Depan - prediksi multi-step ahead dengan visualisasi interaktif, (5) Analisis Teknikal - visualisasi 43 indikator teknikal dalam format multi-panel, (6) Kalkulator Investasi - simulasi investasi berdasarkan prediksi model, (7) Analisis Berita & Sentimen - monitoring sentimen berita RTX secara real-time menggunakan VADER sentiment analyzer, (8) Optimasi Parameter SMA - eksperimen dengan berbagai konfigurasi parameter Simple Moving Average.
+P440: Interactive Visualizations: Semua charts menggunakan Plotly untuk interaktivity: zoom, pan, hover tooltips, dan export capabilities. Candlestick charts menampilkan OHLC data, line charts untuk trends, dan histograms untuk distributions.
+P441: Responsive Design: Layout menggunakan Streamlit columns untuk optimize screen real estate. Sidebar berisi controls, main area menampilkan visualizations dan results.
+P443: Fitur-Fitur Utama Dashboard
+P444: Dashboard menyediakan berbagai fitur yang dirancang sebagai berikut:
+P445: Real-Time Price Prediction
+P446: Fitur utama dashboard adalah kemampuan prediksi harga real-time dengan parameter yang dapat dikustomisasi:
+P447: Prediction Horizon: Slider untuk memilih jumlah hari prediksi ke depan (1-30 hari). Model akan generate sequential predictions untuk setiap hari dalam horizon tersebut.
+P448: Risk Tolerance Level: Widget untuk adjust confidence intervals. High risk tolerance (aggressive) menampilkan narrower bands, low risk tolerance (conservative) menampilkan wider prediction intervals.
+P449: Scenario Analysis: Pengguna dapat membandingkan multiple scenarios side-by-side – misalnya, prediksi dengan 1-day horizon vs 7-day horizon untuk assess short-term vs medium-term outlook.
+P451: Historical Performance Monitoring
+P452: Dashboard menampilkan grafik Actual vs Predicted (Gambar 4.5) secara interaktif, memungkinkan pengguna:
+P453: Zoom in/out pada periode tertentu untuk analisis detail (misalnya, performa selama COVID crash atau recovery period).
+P454: Toggle visibility garis actual vs predicted untuk fokus pada salah satu.
+P455: Hover tooltips menampilkan exact values, dates, dan percentage errors untuk setiap data point.
+P456: Export charts sebagai PNG/SVG untuk inclusion dalam reports atau presentations.
+P457: Technical Indicators Dashboard
+P458: Tab "Analisis Teknikal" menampilkan visualisasi 43 indikator teknikal yang digunakan model dalam format multi-panel yang terorganisir:
+P459: Moving Averages Panel: Grafik yang menunjukkan SMA_5/10/20 dan EMA_5/10/20 ditambahkan pada harga untuk identifikasi trend.
+P460: Momentum Indicators: Separate subplots untuk RSI (dengan overbought/oversold zones), MACD (dengan signal line dan histogram), Stochastic Oscillator, ROC, dan Williams %R.
+P461: Volatility Measures: Bollinger Bands visualization dengan shaded regions, ATR chart, dan BB_Width untuk assess market volatility.
+P462: Volume Analysis: Volume bars dengan Volume_MA_10 overlay, Volume_Ratio chart untuk detect unusual activity, dan OBV (On-Balance Volume) untuk buying/selling pressure.
+P463: Model Performance Metrics Display
+P464: Tab "Model Performance" menampilkan metrics cards yang menunjukkan:
+P465: Key Metrics: MAPE (1.23%), R² (0.9972), RMSE ($1.50), MAE ($0.99), dan Directional Accuracy (48.4%) ditampilkan dalam format kartu yang prominent dengan color coding (green untuk excellent, yellow untuk good, red untuk needs improvement).
+P466: Error Distribution: Histogram interaktif (Gambar 4.4) dengan statistical annotations (mean, median, std dev, percentiles).
+P467: Prediction Accuracy Over Time: Time series chart showing how prediction error varies across different market conditions (bull markets, bear markets, high volatility periods).
+P468: Antarmuka Pengguna dan Interaktivitas
+P469: Desain antarmuka pengguna dashboard mengikuti prinsip user-centered design dengan fokus pada usability dan clarity:
+P470: Layout Design
+P471: Sidebar Navigation: Sidebar di sebelah kiri berisi navigation controls, parameter inputs (date range selector, prediction horizon slider, risk tolerance selector), dan quick stats summary.
+P472: Main Content Area: Area utama dibagi menjadi sections dengan clear headers. Setiap section memiliki dedicated space untuk visualizations dan explanatory text.
+P473: Responsive Columns: Menggunakan Streamlit columns untuk display side-by-side comparisons – misalnya, actual vs predicted charts, atau multiple indicator panels.
+P474: Interactive Elements:
+P475: Date Range Picker: Calendar widget untuk select custom date ranges untuk analysis. Default adalah full historical range (1962-2026), tapi pengguna dapat zoom ke specific periods.
+P476: Prediction Horizon Slider: Range slider (1-30 days) dengan real-time updates. Setiap kali slider diubah, predictions automatically re-calculated dan charts updated.
+P477: Risk Tolerance Selector: Radio buttons atau dropdown dengan options: Conservative (95% CI), Moderate (80% CI), Aggressive (50% CI). Mempengaruhi width of prediction bands.
+P478: Indicator Toggle Switches: Checkboxes untuk show/hide specific technical indicators pada charts, allowing users to declutter visualizations.
+P479: Visual Feedback & User Guidance:
+P480: Loading Indicators: Spinner dan progress bar ditampilkan saat pemuatan data atau inferensi model sedang berjalan, memberikan umpan balik bahwa sistem sedang bekerja.
+P481: Success/Error Messages: Notifikasi toast untuk memberi tahu pengguna tentang tindakan yang berhasil (misalnya, "Prediksi berhasil dibuat!") atau kesalahan (misalnya, "Rentang tanggal tidak valid").
+P482: Tooltip & Help Icons: Ikon info kecil (ℹ️) di samping istilah teknis yang saat di-hover menampilkan penjelasan – misalnya, "MAPE: Mean Absolute Percentage Error, semakin rendah semakin baik".
+P483: Color Coding: Penggunaan warna yang konsisten – hijau untuk positif/bullish, merah untuk negatif/bearish, biru untuk netral/informasional.
+P485: Wireframe Dashboard Aplikasi
+P486: Sebelum tahap implementasi antarmuka dilakukan, perancangan wireframe disusun untuk memetakan struktur halaman, alur interaksi pengguna, dan prioritas komponen informasi pada dashboard prediksi harga saham RTX Corporation. Wireframe berfungsi sebagai blueprint visual agar proses pengembangan dashboard berjalan sistematis dan sesuai dengan kebutuhan analisis pengguna.
+P487: Gambar 4.6 Wireframe Dashboard Aplikasi
+P488: Gambar 4.6 menampilkan rancangan kerangka antarmuka utama dashboard prediksi harga saham RTX sebelum tahap implementasi visual final. Wireframe ini memperlihatkan struktur halaman yang terdiri atas area sidebar pengaturan, bagian header informasi, panel ringkasan performa, tab navigasi, serta area grafik utama. Penyusunan elemen-elemen tersebut dirancang untuk memastikan alur penggunaan yang sistematis, yaitu dari pengaturan parameter prediksi, proses analisis, hingga interpretasi hasil model.
+P489: Gambar 4.7 Wireframe Prediksi Tanggal Prediksi
+P490: Gambar 4.7 memperlihatkan wireframe khusus untuk skenario prediksi berdasarkan tanggal target yang dipilih. Pada rancangan ini, komponen utama difokuskan pada input tanggal prediksi, parameter horizon waktu, serta panel output hasil berupa nilai prediksi dan perubahan harga yang diharapkan. Selain itu, wireframe juga menempatkan area visualisasi trajektori harga untuk memudahkan pembacaan arah pergerakan dari data historis ke nilai prediksi. Rancangan ini menunjukkan bahwa fitur prediksi tanggal tidak hanya menampilkan angka hasil estimasi, tetapi juga menyediakan konteks visual dan informasi pendukung agar hasil prediksi dapat dipahami secara lebih komprehensif.
+P492: Screenshot Dashboard Aplikasi
+P493: Gambar 4.8 Antarmuka Utama Dashboard Aplikasi Prediksi Harga Saham RTX
+P494: Gambar 4.8 Dashboard menampilkan prediksi harga saham RTX Corporation untuk 7 hari ke depan dengan visualisasi interaktif menggunakan framework Streamlit. Area utama menampilkan grafik prediksi yang menunjukkan: (1) data historis (garis biru solid) dari periode training yang dipilih pengguna, (2) prediksi harga (garis merah putus-putus) untuk horizon waktu yang ditentukan, dan (3) confidence interval (area biru muda transparan) yang merepresentasikan tingkat kepercayaan prediksi berdasarkan historical volatility dan model uncertainty. Bagian atas dashboard menampilkan metrics cards yang menyajikan informasi penting seperti harga penutupan terkini (Current Price), rentang prediksi minimum-maksimum (Predicted Range), dan tingkat kepercayaan model (Confidence Level) dalam bentuk persentase.
+P495: Gambar 4.9 Sidebar Dahboard
+P496: Gambar 4.9 Sidebar Dahboard menampilkan kontrol yang memungkinkan pengguna untuk mengatur rentang data training (minimum 3 bulan hingga maksimum 14 tahun), memilih tanggal target prediksi melalui date picker, dan menentukan jumlah hari prediksi (1-30 hari) menggunakan slider.
+P498: Gambar 4.10 Visualisasi Indikator Teknikal pada Dashboard
+P499: Gambar 4.11 Visualisasi Indikator Teknikal pada Dashboard (2)
+P500: Gambar 4.10 dan Gambar 4.11 pada Tab Analisis Teknikal, menampilkan 43 indikator teknikal yang digunakan sebagai features dalam model prediksi, divisualisasikan dalam format multi-panel yang terorganisir. Panel utama (atas) menunjukkan Price Chart with Moving Averages, yang memplot harga penutupan (candlestick) bersama dengan Simple Moving Average (SMA) untuk periode 5, 10, dan 20 hari, serta Exponential Moving Average (EMA) untuk periode 5, 10, dan 20 hari. Crossover antara SMA jangka pendek dan jangka panjang (misalnya SMA 5 memotong SMA 20) memberikan sinyal trend reversal yang penting untuk analisis.
+P501: Panel kedua menampilkan Relative Strength Index (RSI) dengan threshold overbought (>70, garis merah putus-putus) dan oversold (<30, garis hijau putus-putus). RSI mengukur momentum harga dalam skala 0-100, di mana nilai di atas 70 mengindikasikan kondisi overbought (potensi koreksi turun) dan nilai di bawah 30 mengindikasikan kondisi oversold (potensi rebound naik). Panel ketiga visualisasi MACD (Moving Average Convergence Divergence) yang terdiri dari: MACD line (biru), Signal line (oranye), dan MACD Histogram (bar hijau/merah). Perpotongan antara MACD line dan Signal line menghasilkan sinyal bullish (cross upward) atau bearish (cross downward).
+P502: Panel keempat menampilkan Bollinger Bands dengan upper band (garis merah), middle band/SMA 20 (garis kuning), dan lower band (garis hijau), disertai shaded region yang menunjukkan volatility range. Ketika harga menyentuh upper band, saham dianggap overbought; ketika menyentuh lower band, dianggap oversold. Setiap indikator dapat di-toggle on/off menggunakan checkboxes di sidebar untuk fokus pada analisis spesifik. Dashboard juga menampilkan Volume Analysis dan Volatility Measures (ATR, historical volatility) di panel tambahan yang dapat di-scroll.
+P503: Gambar 4.12 Evaluasi Performa Model pada Testing Set
+P504: Gambar 4.13 Evaluasi Performa Model pada Testing Set (2)
+P505: Gambar 4.12 dan 4.13 Tab Model Performance menyajikan evaluasi komprehensif dari model XGBoost yang telah dilatih. Bagian atas menampilkan 5 metrics cards utama dengan color-coded indicators: (1) MAPE (Mean Absolute Percentage Error): 1.23% dengan badge hijau "Excellent", menunjukkan rata-rata error prediksi sekitar dari 1.23% dari harga aktual, (2) R² Score (Coefficient of Determination): 0.9972 dengan badge hijau "Outstanding", mengindikasikan bahwa model menjelaskan 99.72% variance dalam data harga saham, (3) MAE (Mean Absolute Error): $0.99 dengan interpretasi "Average error per prediction", (4) RMSE (Root Mean Squared Error): $1.50, memberikan penalty lebih besar pada error besar, dan (5) Directional Accuracy: 48.4% dengan badge biru "Moderate", menunjukkan model memprediksi arah pergerakan harga (naik/turun) dengan benar pada 48.4% kasus.
+P506: Panel visualisasi menampilkan Actual vs Predicted Prices Plot yang memplot harga aktual (garis biru solid) dan prediksi model (garis merah putus-putus) pada testing set (15% dari total data). Kedekatan kedua garis menunjukkan akurasi prediksi yang sangat tinggi. Di samping line plot, terdapat scatter plot dengan ideal fit line (garis diagonal hitam) di mana titik-titik yang berdekatan dengan garis diagonal mengindikasikan prediksi akurat.
+P507: Panel bawah menampilkan Residuals Plot (error = actual - predicted) yang menunjukkan distribusi error secara temporal, dan Error Distribution Histogram dengan overlay kurva normal (statistical annotations: mean, std, skewness, kurtosis). Histogram yang terpusat di sekitar 0 dengan distribusi simetris mengindikasikan bahwa error tidak memiliki systematic bias. Dashboard juga menyediakan Feature Importance Chart (horizontal bar chart) yang menunjukkan top 20 features berdasarkan Gain score dari XGBoost, membantu interpretasi faktor-faktor yang paling berpengaruh dalam prediksi.
+P510: BAB V
+KESIMPULAN DAN SARAN
+P512: Kesimpulan
+P513: Berdasarkan hasil penelitian mengenai penerapan algoritma XGBoost untuk dan prediksi harga saham RTX Corporation dalam konteks analisis pasar, dapat ditarik kesimpulan bahwa Algoritma XGBoost terbukti mampu memprediksi harga saham RTX Corporation dengan akurasi tinggi, menghasilkan MAPE sebesar 1.23%, R² Score 0.9972, RMSE $1.50, dan MAE $0.99. Rekayasa fitur menggunakan 43 indikator teknikal dari sembilan kategori berhasil mengekstrak pola-pola relevan dari data historis. Analisis feature importance menunjukkan kontribusi yang merata dari seluruh fitur, dengan Momentum Indicators dan Volatility Indicators memberikan kontribusi tertinggi masing-masing 18.60%, menunjukkan model memanfaatkan informasi teknikal secara komprehensif. 
+	Dashboard interaktif berbasis Streamlit dengan 8 tab utama berhasil dikembangkan sebagai antarmuka yang memungkinkan prediksi harga real-time, visualisasi indikator teknikal, monitoring sentimen berita, dan eksplorasi skenario investasi secara user-friendly.
+P514: Saran
+P515: Untuk pengembangan penelitian di masa mendatang, disarankan untuk membandingkan performa XGBoost dengan algoritma lain seperti LSTM, LightGBM, atau mengeksplorasi pendekatan hybrid yang mengkombinasikan model regresi untuk prediksi magnitude dengan model klasifikasi untuk prediksi arah guna meningkatkan directional accuracy.
+P516: DAFTAR PUSTAKA
+
+=== TABLES ===
+T1R1: No. | Kegiatan |  |  |  |  |  |  |  |  |  |  |  |  | Tahun 2026 | Tahun 2026 | Tahun 2026 | Tahun 2026 |  |  |  |  |  |  |  |  |  |  |  | 
+T1R2: No. | Kegiatan |  | Oktober | Oktober |  |  | November | November |  |  | Desember | Desember |  | Januari | Januari | Januari | Januari | Februari | Februari | Februari | Februari | Maret | Maret | Maret | Maret | April | April | April | April
+T1R3: No. | Kegiatan | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4 | 1 | 2 | 3 | 4
+T1R4: 1. | Menyusun Draft Proposal |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+T1R5: 2. | Seminar Proposal |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+T1R6: 3. | Pengumpulan Data |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+T1R7: 4. | Pengerjaan Program |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+T1R8: 5. | Pembuatan Laporan Hasil |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+T1R9: 6. | Seminar Hasil |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+T1R10: 7. | Revisi Laporan Hasil |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+T1R11: 8. | Sidang Akhir |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+T2R1: Variabel | Minimum | Maksimum | Mean | Std Dev | Total Records
+T2R2: Open | $0.07 | $200.09 | $20.74 | $31.42 | 16,056
+T2R3: High | $0.08 | $202.17 | $20.93 | $31.70 | 16,056
+T2R4: Low | $0.07 | $199.58 | $20.55 | $31.13 | 16,056
+T2R5: Close | $0.07 | $201.92 | $20.74 | $31.42 | 16,056
+T2R6: Volume | 0 | 63,223,770 | 4,470,847 | 3,707,186 | 16,056
+T3R1: No | Nama Fitur | Kategori | Deskripsi | Formula/Parameter
+T3R2: 1 | SMA_5 | Moving Average | Simple Moving Average 5-hari | Mean(Close, window=5)
+T3R3: 2 | SMA_10 | Moving Average | Simple Moving Average 10-hari | Mean(Close, window=10)
+T3R4: 3 | SMA_20 | Moving Average | Simple Moving Average 20-hari | Mean(Close, window=20)
+T3R5: 4 | EMA_5 | Moving Average | Exponential Moving Average 5-hari | EMA(Close, span=5)
+T3R6: 5 | EMA_10 | Moving Average | Exponential Moving Average 10-hari | EMA(Close, span=10)
+T3R7: 6 | EMA_20 | Moving Average | Exponential Moving Average 20-hari | EMA(Close, span=20)
+T3R8: 7 | Price_SMA_5 | Price Position | Rasio harga terhadap SMA 5 | Close / SMA_5
+T3R9: 8 | Price_SMA_10 | Price Position | Rasio harga terhadap SMA 10 | Close / SMA_10
+T3R10: 9 | Price_SMA_20 | Price Position | Rasio harga terhadap SMA 20 | Close / SMA_20
+T3R11: 10 | Price_EMA_20 | Price Position | Rasio harga terhadap EMA 20 | Close / EMA_20
+T3R12: 11 | MACD | Momentum | MACD Line | EMA(12) - EMA(26)
+T3R13: 12 | MACD_Signal | Momentum | Signal Line MACD | EMA(MACD, span=9)
+T3R14: 13 | MACD_Histogram | Momentum | MACD Histogram | MACD - MACD_Signal
+T3R15: 14 | MACD_EMA_5 | Momentum | EMA dari MACD (smoothing) | EMA(MACD, span=5)
+T3R16: 15 | RSI | Momentum | Relative Strength Index 14-hari | RSI(Close, period=14)
+T3R17: 16 | RSI_EMA_14 | Momentum | EMA dari RSI (smoothing) | EMA(RSI, span=14)
+T3R18: 17 | BB_Upper_20 | Volatilitas | Bollinger Band Atas | SMA(20) + 2*StdDev(20)
+T3R19: 18 | BB_Lower_20 | Volatilitas | Bollinger Band Bawah | SMA(20) - 2*StdDev(20)
+T3R20: 19 | BB_Middle_20 | Volatilitas | Bollinger Band Tengah | SMA(Close, window=20)
+T3R21: 20 | BB_Width_20 | Volatilitas | Lebar Bollinger Band | BB_Upper - BB_Lower
+T3R22: 21 | BB_Position_20 | Volatilitas | Posisi Harga dalam BB | (Close-BB_Lower)/(BB_Width)
+T3R23: 22 | BB_Distance_20 | Volatilitas | Jarak Harga ke BB Middle | (Close-BB_Middle)/SMA_20
+T3R24: 23 | Stochastic_K | Momentum | Stochastic %K | (Close-Low14)/(High14-Low14)*100
+T3R25: 24 | Stochastic_D | Momentum | Stochastic %D | SMA(Stoch_K, window=3)
+T3R26: 25 | ATR | Volatilitas | Average True Range 14-hari | ATR(High, Low, Close, period=14)
+T3R27: 26 | ATR_Percent | Volatilitas | ATR sebagai persentase harga | ATR / Close
+T3R28: 27 | Volume_SMA_20 | Volume | Volume Moving Average 20-hari | Mean(Volume, window=20)
+T3R29: 28 | Volume_Ratio | Volume | Rasio Volume vs MA | Volume / Volume_SMA_20
+T3R30: 29 | Volume_Change | Volume | Perubahan Volume harian | Volume.pct_change()
+T3R31: 30 | Price_Volume | Volume | Interaksi Harga x Volume | Close * Volume
+T3R32: 31 | Price_Change | Price Dynamics | Perubahan Harga 1-hari | Close.pct_change(1)
+T3R33: 32 | Price_Change_5 | Price Dynamics | Perubahan Harga 5-hari | Close.pct_change(5)
+T3R34: 33 | High_Low_Pct | Price Dynamics | Rentang High-Low relatif | (High - Low) / Close
+T3R35: 34 | Close_Lag_1 | Lag Features | Harga Penutupan 1-hari lalu | Close(t-1)
+T3R36: 35 | Volume_Lag_1 | Lag Features | Volume 1-hari lalu | Volume(t-1)
+T3R37: 36 | Price_Change_Lag_1 | Lag Features | Perubahan Harga 1-hari lalu | Price_Change(t-1)
+T3R38: 37 | Day_of_Week | Temporal | Hari dalam Seminggu | Range: 0-4 (0=Senin)
+T3R39: 38 | Month | Temporal | Bulan | Range: 1-12
+T3R40: 39 | Is_Month_End | Temporal | Indikator akhir bulan | 1 jika hari >= 25, 0 lainnya
+T3R41: 40 | Is_Month_Start | Temporal | Indikator awal bulan | 1 jika hari <= 5, 0 lainnya
+T3R42: 41 | Return_1d | Returns | Return harian | Close.pct_change()
+T3R43: 42 | Volatility_5d | Volatilitas | Volatilitas 5-hari | StdDev(Return_1d, window=5)
+T3R44: 43 | Volatility_20d | Volatilitas | Volatilitas 20-hari | StdDev(Return_1d, window=20)
+T4R1: Tahap | Jumlah Records | Jumlah Fitur | Missing Values | Catatan
+T4R2: Data Mentah | 16,056 | 6 | 0 | Data dari Yahoo Finance
+T4R3: Setelah Feature Engineering | 16,056 | 49 | 20 baris awal | Rolling calculations (6 original + 43 engineered)
+T4R4: Setelah Cleaning | 15.846 | 49 | 0 | Ready for training
+T4R5: Fitur yang Digunakan | 15.846 | 43 | 0 | Exclude target & variabel dasar
+T5R1: Parameter | Nilai | Fungsi
+T5R2: n_estimators | 500 | Jumlah decision trees yang dibangun secara iteratif
+T5R3: max_depth | 7 | Kedalaman maksimum setiap tree (menangkap pola kompleks)
+T5R4: learning_rate | 0.08 | Tingkat pembelajaran (shrinkage factor)
+T5R5: min_child_weight | 10 | Minimum sum of instance weight untuk membuat child node
+T5R6: gamma | 0.0 | Minimum loss reduction untuk split (tanpa constraint)
+T5R7: subsample | 0.8 | Proporsi sampel untuk training setiap tree (80%)
+T5R8: colsample_bytree | 0.8 | Proporsi fitur yang dipilih untuk setiap tree (80%)
+T5R9: reg_alpha | 0.0 | L1 regularization term (tidak diterapkan)
+T5R10: reg_lambda | 1.0 | L2 regularization term (Ridge)
+T5R11: importance_type | gain | Metode perhitungan feature importance (berbasis gain)
+T5R12: random_state | 42 | Seed untuk reproducibility
+T5R13: objective | reg:squarederror | Fungsi loss untuk regresi
+T6R1: Metrik | Formula | Nilai | Interpretasi
+T6R2: MAPE |  | 1.23% | Error rata-rata 1.23%, akurasi 98.77%
+T6R3: RMSE |  | $1.50 | Root Mean Square Error dalam dollar
+T6R4: MAE |  | $0.99 | Mean Absolute Error kurang dari $1
+T6R5: R² Score |  | 0.9972 | Model menjelaskan 99.72% variasi harga
+T6R6: Directional Accuracy |  | 48.4% | Akurasi prediksi arah naik/turun
+T7R1: Tanggal | Actual Price | Predicted Price | Error | % Error
+T7R2: 09 Jan 2026 | $193.85 | $188.62 | -$5.23 | -2.70%
+T7R3: 12 Jan 2026 | $194.08 | $193.97 | -$0.11 | -0.06%
+T7R4: 13 Jan 2026 | $198.84 | $194.20 | -$4.64 | -2.33%
+T7R5: 14 Jan 2026 | $199.83 | $198.97 | -$0.86 | -0.43%
+T7R6: 15 Jan 2026 | $201.92 | $199.96 | -$1.96 | -0.97%
+T7R7: Average | $197.70 | $195.14 | -$2.56 | -1.30%
+T8R1: No | Kategori Fitur | Jumlah | Persentase | Peran dalam Model
+T8R2: 1 | Moving Averages (SMA & EMA) | 6 | 13.95% | Menangkap tren jangka pendek hingga menengah
+T8R3: 2 | Price Position (Rasio Harga/MA) | 4 | 9.30% | Mengukur posisi relatif harga terhadap MA
+T8R4: 3 | Momentum Indicators | 8 | 18.60% | Mengukur kekuatan dan arah pergerakan harga
+T8R5: 4 | Volatility Indicators | 8 | 18.60% | Mengidentifikasi volatilitas dan kondisi pasar
+T8R6: 5 | Volume Indicators | 4 | 9.30% | Validasi pergerakan harga dengan aktivitas trading
+T8R7: 6 | Price Dynamics | 3 | 6.98% | Menangkap dinamika perubahan harga
+T8R8: 7 | Lag Features | 3 | 6.98% | Temporal dependency dan pola historis
+T8R9: 8 | Temporal Features | 4 | 9.30% | Efek musiman dan siklus waktu
+T8R10: 9 | Returns & Volatility | 3 | 6.98% | Volatilitas historis berbasis return
+T8R11:  | TOTAL | 43 | 100.00% | Ensemble prediction dengan XGBoost

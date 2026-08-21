@@ -1,0 +1,10 @@
+Metric,Value
+MAPE (%),1.2278
+R² Score,0.997326
+MAE ($),0.98
+RMSE ($),1.47
+Directional Accuracy (%),48.38
+Total Data,"16,053"
+Train Size,"13,645"
+Test Size,"2,408"
+Number of Features,43

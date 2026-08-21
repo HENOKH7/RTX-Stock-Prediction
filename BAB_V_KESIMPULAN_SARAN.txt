@@ -1,0 +1,28 @@
+BAB V
+KESIMPULAN DAN SARAN
+
+5.1 Kesimpulan
+
+Berdasarkan hasil penelitian mengenai penerapan algoritma XGBoost untuk deteksi pola dan prediksi harga saham RTX Corporation dalam konteks analisis pasar, dapat ditarik kesimpulan sebagai berikut:
+
+1. Algoritma XGBoost terbukti mampu memprediksi harga saham RTX Corporation dengan akurasi tinggi pada skenario baseline. Model memanfaatkan 43 fitur teknikal hasil rekayasa fitur dan menghasilkan performa prediksi yang kuat pada data uji.
+
+2. Feature selection berbasis importance XGBoost menunjukkan bahwa hanya sebagian fitur yang benar-benar berkontribusi dominan terhadap prediksi. Fitur-fitur yang berhubungan dengan tren, momentum, volatilitas, dan perubahan harga jangka pendek cenderung muncul sebagai fitur paling penting.
+
+3. Penggunaan subset fitur terpilih berpotensi menyederhanakan model, meningkatkan interpretabilitas, dan menjaga efisiensi komputasi. Apabila performa model feature selection setara atau lebih baik daripada baseline, maka pendekatan ini layak dipertahankan sebagai konfigurasi final.
+
+4. Dashboard interaktif berbasis Streamlit dengan 8 tab utama berhasil dikembangkan sebagai antarmuka yang memungkinkan prediksi harga real-time, visualisasi indikator teknikal, monitoring sentimen berita, eksplorasi skenario investasi, dan evaluasi feature selection secara user-friendly.
+
+5.2 Saran
+
+Untuk pengembangan penelitian di masa mendatang, disarankan:
+
+1. Melakukan eksperimen perbandingan beberapa metode feature selection, seperti XGBoost importance, Recursive Feature Elimination, dan permutation importance, untuk melihat metode mana yang paling stabil pada data saham RTX.
+
+2. Menguji beberapa jumlah fitur terpilih, misalnya top-10, top-15, top-20, dan top-25, agar diperoleh konfigurasi subset fitur yang paling optimal.
+
+3. Menggabungkan feature selection dengan variabel non-teknikal seperti sentimen berita atau data fundamental agar model mampu menangkap sinyal pasar yang lebih luas.
+
+4. Membandingkan performa model feature selection dengan algoritma lain seperti LightGBM, Random Forest, atau LSTM untuk mengetahui apakah reduksi fitur juga memberikan keuntungan pada pendekatan lain.
+
+5. Memvalidasi pendekatan pada saham sektor lain agar generalisasi metode feature selection dalam konteks prediksi saham dapat diuji lebih jauh.
